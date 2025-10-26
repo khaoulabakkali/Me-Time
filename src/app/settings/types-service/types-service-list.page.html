@@ -4,7 +4,7 @@
       <ion-back-button defaultHref="/settings" class="back-button"></ion-back-button>
     </ion-buttons>
     <ion-title class="zen-title">
-      Types de Service
+      Nos Services
     </ion-title>
     <ion-buttons slot="end">
       <ion-button fill="clear" (click)="addTypeService()" class="add-button">
@@ -41,14 +41,6 @@
           <span class="stat-label">Inactifs</span>
         </div>
       </div>
-      
-      <div class="stat-card price">
-        <div class="stat-icon">💰</div>
-        <div class="stat-info">
-          <span class="stat-value">{{ formatPrice(stats.prixMoyen) }}</span>
-          <span class="stat-label">Prix Moyen</span>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -57,7 +49,7 @@
     <ion-searchbar
       [(ngModel)]="searchTerm"
       (ionInput)="onSearchChange()"
-      placeholder="Rechercher un type de service..."
+      placeholder="Rechercher un service..."
       class="zen-searchbar">
     </ion-searchbar>
   </div>
@@ -73,21 +65,21 @@
     <p>Chargement...</p>
   </div>
 
-  <!-- Liste des types de service -->
+  <!-- Liste des services -->
   <div class="services-list" *ngIf="!isLoading">
-    <!-- Message si aucun type de service -->
+    <!-- Message si aucun service -->
     <div *ngIf="filteredTypesService.length === 0" class="empty-state">
       <div class="empty-icon">🎯</div>
-      <h3>Aucun type de service trouvé</h3>
+      <h3>Aucun service trouvé</h3>
       <p *ngIf="searchTerm">Aucun résultat pour "{{ searchTerm }}"</p>
-      <p *ngIf="!searchTerm">Commencez par ajouter votre premier type de service</p>
+      <p *ngIf="!searchTerm">Commencez par ajouter votre premier service</p>
       <ion-button (click)="addTypeService()" class="zen-button" *ngIf="!searchTerm">
         <span slot="start" class="button-add-icon">+</span>
-        Ajouter un type de service
+        Ajouter un service
       </ion-button>
     </div>
 
-    <!-- Grille des types de service -->
+    <!-- Grille des services -->
     <div class="services-grid" *ngIf="filteredTypesService.length > 0">
       <div 
         *ngFor="let service of filteredTypesService" 

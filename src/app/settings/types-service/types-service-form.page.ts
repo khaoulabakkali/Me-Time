@@ -64,7 +64,7 @@ export class TypesServiceFormPage implements OnInit {
         actif: typeService.actif
       });
     } else {
-      this.showToast('Type de service non trouvé', 'danger');
+      this.showToast('Service non trouvé', 'danger');
       this.router.navigate(['/settings/types-service']);
     }
   }
@@ -115,7 +115,7 @@ export class TypesServiceFormPage implements OnInit {
     return new Promise((resolve, reject) => {
       this.typeServiceService.addTypeService(formData).subscribe({
         next: (typeService) => {
-          this.showToast('Type de service ajouté avec succès', 'success');
+          this.showToast('Service ajouté avec succès', 'success');
           this.router.navigate(['/settings/types-service']);
           resolve(typeService);
         },
@@ -130,7 +130,7 @@ export class TypesServiceFormPage implements OnInit {
     return new Promise((resolve, reject) => {
       this.typeServiceService.updateTypeService(this.typeServiceId!, formData).subscribe({
         next: (typeService) => {
-          this.showToast('Type de service modifié avec succès', 'success');
+          this.showToast('Service modifié avec succès', 'success');
           this.router.navigate(['/settings/types-service']);
           resolve(typeService);
         },

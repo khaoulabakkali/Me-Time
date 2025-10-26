@@ -80,7 +80,7 @@ export class TypesServiceListPage implements OnInit, OnDestroy {
   async deleteTypeService(typeService: TypeService) {
     const alert = await this.alertController.create({
       header: 'Confirmer la suppression',
-      message: `Êtes-vous sûr de vouloir supprimer le type de service "${typeService.nom}" ?`,
+      message: `Êtes-vous sûr de vouloir supprimer le service "${typeService.nom}" ?`,
       buttons: [
         {
           text: 'Annuler',
@@ -103,7 +103,7 @@ export class TypesServiceListPage implements OnInit, OnDestroy {
     const action = typeService.actif ? 'désactiver' : 'activer';
     const alert = await this.alertController.create({
       header: 'Changer le statut',
-      message: `Voulez-vous ${action} le type de service "${typeService.nom}" ?`,
+      message: `Voulez-vous ${action} le service "${typeService.nom}" ?`,
       buttons: [
         {
           text: 'Annuler',
@@ -126,7 +126,7 @@ export class TypesServiceListPage implements OnInit, OnDestroy {
     const sub = this.typeServiceService.deleteTypeService(id).subscribe({
       next: () => {
         this.isLoading = false;
-        this.showToast('Type de service supprimé avec succès', 'success');
+        this.showToast('Service supprimé avec succès', 'success');
       },
       error: (error) => {
         console.error('Erreur lors de la suppression:', error);
@@ -141,7 +141,7 @@ export class TypesServiceListPage implements OnInit, OnDestroy {
     const sub = this.typeServiceService.toggleTypeServiceStatus(id).subscribe({
       next: (updatedTypeService) => {
         const status = updatedTypeService.actif ? 'activé' : 'désactivé';
-        this.showToast(`Type de service ${status} avec succès`, 'success');
+        this.showToast(`Service ${status} avec succès`, 'success');
       },
       error: (error) => {
         console.error('Erreur lors du changement de statut:', error);

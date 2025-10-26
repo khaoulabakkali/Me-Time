@@ -1,0 +1,215 @@
+.contact-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(232, 180, 184, 0.1) 0%, rgba(248, 232, 234, 0.1) 100%);
+  border-radius: 16px;
+  
+  .logo-container {
+    margin-bottom: 16px;
+    
+    .contact-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(232, 180, 184, 0.3);
+    }
+  }
+  
+  h2 {
+    color: var(--mk-text-primary);
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+  }
+  
+  .contact-subtitle {
+    color: var(--mk-text-secondary);
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.8;
+  }
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--mk-rose-gold);
+  
+  &:hover:not(.info-only) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(232, 180, 184, 0.2);
+  }
+  
+  &.info-only {
+    cursor: default;
+    border-left-color: #ddd;
+    
+    &:hover {
+      transform: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  font-size: 20px;
+  
+  &.phone {
+    background: rgba(76, 175, 80, 0.1);
+  }
+  
+  &.email {
+    background: rgba(33, 150, 243, 0.1);
+  }
+  
+  &.location {
+    background: rgba(255, 152, 0, 0.1);
+  }
+  
+  &.hours {
+    background: rgba(156, 39, 176, 0.1);
+  }
+  
+  &.website {
+    background: rgba(63, 81, 181, 0.1);
+  }
+}
+
+.contact-details {
+  flex: 1;
+  
+  h3 {
+    color: var(--mk-text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+  }
+  
+  p {
+    color: var(--mk-text-secondary);
+    font-size: 14px;
+    margin: 0 0 4px 0;
+    line-height: 1.4;
+  }
+  
+  .contact-action {
+    color: var(--mk-rose-gold);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.no-contact-info {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(248, 232, 234, 0.1);
+  border-radius: 16px;
+  margin-bottom: 32px;
+  
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  
+  h3 {
+    color: var(--mk-text-primary);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+  }
+  
+  p {
+    color: var(--mk-text-secondary);
+    font-size: 14px;
+    margin: 0 0 20px 0;
+    opacity: 0.8;
+  }
+  
+  .config-button {
+    --color: var(--mk-rose-gold);
+    --border-color: var(--mk-rose-gold);
+  }
+}
+
+.help-section {
+  margin-top: 32px;
+}
+
+.help-card {
+  background: linear-gradient(135deg, rgba(232, 180, 184, 0.1) 0%, rgba(248, 232, 234, 0.1) 100%);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  
+  h4 {
+    color: var(--mk-text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+  }
+  
+  p {
+    color: var(--mk-text-secondary);
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.8;
+    line-height: 1.4;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .contact-container {
+    padding: 16px;
+  }
+  
+  .contact-header {
+    padding: 20px;
+    margin-bottom: 24px;
+    
+    h2 {
+      font-size: 20px;
+    }
+  }
+  
+  .contact-card {
+    padding: 16px;
+  }
+  
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    margin-right: 12px;
+  }
+}

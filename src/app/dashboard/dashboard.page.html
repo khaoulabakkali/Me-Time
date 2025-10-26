@@ -1,0 +1,157 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="dashboard-content">
+  <!-- Header avec salutation -->
+  <div class="dashboard-header">
+    <div class="greeting-section">
+      <h1 class="greeting">{{ getGreeting() }} 👋</h1>
+      <p class="date">{{ getCurrentDate() }}</p>
+      <p class="company-name" *ngIf="societe?.nom">{{ societe!.nom }}</p>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Chargement des données...</p>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div *ngIf="!isLoading" class="dashboard-main">
+    
+    <!-- Statistiques principales -->
+    <div class="stats-section">
+      <h2 class="section-title">📊 Vue d'ensemble</h2>
+      
+      <div class="stats-grid">
+        <!-- Services -->
+        <ion-card class="stat-card services-card" (click)="navigateToServices()">
+          <ion-card-content>
+            <div class="stat-icon">🎯</div>
+            <div class="stat-info">
+              <h3>{{ stats.totalServices }}</h3>
+              <p>Services</p>
+              <small>{{ stats.servicesActifs }} actifs</small>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Personnel -->
+        <ion-card class="stat-card personnel-card" (click)="navigateToPersonnel()">
+          <ion-card-content>
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <h3>{{ stats.totalPersonnel }}</h3>
+              <p>Personnel</p>
+              <small>{{ stats.personnelActif }} actifs</small>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Rendez-vous aujourd'hui -->
+        <ion-card class="stat-card rdv-card" (click)="navigateToRendezVous()">
+          <ion-card-content>
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+              <h3>{{ stats.rendezVousAujourdhui }}</h3>
+              <p>RDV Aujourd'hui</p>
+              <small>À venir</small>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Revenus mensuels -->
+        <ion-card class="stat-card revenue-card">
+          <ion-card-content>
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <h3>{{ formatCurrency(stats.revenuMensuel) }}</h3>
+              <p>Revenus</p>
+              <small>Ce mois</small>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Actions rapides -->
+    <div class="quick-actions-section">
+      <h2 class="section-title">⚡ Actions rapides</h2>
+      
+      <div class="actions-grid">
+        <ion-card 
+          *ngFor="let action of quickActions" 
+          class="action-card"
+          (click)="navigateToAction(action)"
+          [style.--action-color]="action.color">
+          <ion-card-content>
+            <div class="action-icon">{{ action.icon }}</div>
+            <div class="action-info">
+              <h3>{{ action.title }}</h3>
+              <p>{{ action.description }}</p>
+            </div>
+            <ion-icon name="chevron-forward-outline" class="action-arrow"></ion-icon>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Activité récente -->
+    <div class="activity-section">
+      <h2 class="section-title">📈 Activité récente</h2>
+      
+      <ion-card class="activity-card">
+        <ion-card-content>
+          <div class="activity-item">
+            <div class="activity-icon">✅</div>
+            <div class="activity-info">
+              <p><strong>Service ajouté</strong></p>
+              <small>Massage relaxant - Il y a 2h</small>
+            </div>
+          </div>
+          
+          <div class="activity-item">
+            <div class="activity-icon">👤</div>
+            <div class="activity-info">
+              <p><strong>Nouveau personnel</strong></p>
+              <small>Marie Dubois - Hier</small>
+            </div>
+          </div>
+          
+          <div class="activity-item">
+            <div class="activity-icon">📅</div>
+            <div class="activity-info">
+              <p><strong>RDV confirmé</strong></p>
+              <small>Client: Sophie Martin - Aujourd'hui 14h</small>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Conseils -->
+    <div class="tips-section">
+      <h2 class="section-title">💡 Conseils</h2>
+      
+      <ion-card class="tip-card">
+        <ion-card-content>
+          <div class="tip-content">
+            <div class="tip-icon">🚀</div>
+            <div class="tip-text">
+              <p><strong>Optimisez votre planning</strong></p>
+              <small>Configurez vos services et votre équipe pour une meilleure organisation.</small>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </div>
+</ion-content>

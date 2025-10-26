@@ -29,10 +29,25 @@ export class MenuService {
 
   async closeMenu(): Promise<boolean> {
     try {
-      return await this.menuController.close(this.menuId);
+      // Forcer la fermeture du menu
+      const result = await this.menuController.close(this.menuId);
+      
+      // Double vérification - fermer tous les menus ouverts si nécessaire
+      if (await this.menuController.isOpen()) {
+        await this.menuController.close();
+      }
+      
+      return result;
     } catch (error) {
       console.error('Erreur lors de la fermeture du menu:', error);
-      return false;
+      // Tentative de fermeture forcée
+      try {
+        await this.menuController.close();
+        return true;
+      } catch (fallbackError) {
+        console.error('Erreur lors de la fermeture forcée:', fallbackError);
+        return false;
+      }
     }
   }
 

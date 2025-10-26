@@ -4,9 +4,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MenuService } from './services/menu.service';
 import { SocieteService } from './services/societe.service';
-import { TypeServiceService } from './services/type-service.service';
 import { Societe } from './models/societe.model';
-import { TypeService } from './models/type-service.model';
 import { filter, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 
@@ -19,14 +17,12 @@ import { Subject } from 'rxjs';
 export class AppComponent implements OnInit, OnDestroy {
   showMenu = true;
   societe: Societe | null = null;
-  typesService: TypeService[] = [];
   private destroy$ = new Subject<void>();
   
   constructor(
     private menuService: MenuService,
     private router: Router,
-    private societeService: SocieteService,
-    private typeServiceService: TypeServiceService
+    private societeService: SocieteService
   ) {}
 
   ngOnInit() {
@@ -37,8 +33,12 @@ export class AppComponent implements OnInit, OnDestroy {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
       takeUntil(this.destroy$)
-    ).subscribe((event: NavigationEnd) => {
+    ).subscribe(async (event: NavigationEnd) => {
       this.checkCurrentRoute();
+      // Fermer le menu automatiquement lors des changements de route
+      if (await this.menuService.isMenuOpen()) {
+        await this.menuService.closeMenu();
+      }
     });
 
     // Écouter les changements de la société pour mettre à jour le logo
@@ -50,13 +50,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
     // Charger les données initiales de la société
     this.societe = this.societeService.getSociete();
-
-    // Écouter les changements des types de service
-    this.typeServiceService.getAllTypesService().pipe(
-      takeUntil(this.destroy$)
-    ).subscribe(typesService => {
-      this.typesService = typesService.filter(ts => ts.actif);
-    });
   }
 
   ngOnDestroy() {
@@ -78,28 +71,35 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   // Méthodes de navigation du menu
-  navigateToPersonnel() {
+  async navigateToDashboard() {
+    await this.menuService.closeMenu();
+    this.router.navigate(['/dashboard']);
+  }
+
+  async navigateToServices() {
+    await this.menuService.closeMenu();
+    this.router.navigate(['/settings/types-service']);
+  }
+
+  async navigateToPersonnel() {
+    await this.menuService.closeMenu();
     this.router.navigate(['/personnel']);
-    this.menuService.closeMenu();
   }
 
-  navigateToSettings() {
+  async navigateToContact() {
+    await this.menuService.closeMenu();
+    this.router.navigate(['/contact']);
+  }
+
+  async navigateToSettings() {
+    await this.menuService.closeMenu();
     this.router.navigate(['/settings']);
-    this.menuService.closeMenu();
   }
 
-  navigateToTypeService(typeService: TypeService) {
-    // Pour l'instant, naviguer vers la liste des rendez-vous avec un filtre par type de service
-    // Dans le futur, on pourrait créer une page dédiée par type de service
-    console.log(`Navigation vers le service: ${typeService.nom}`);
-    this.router.navigate(['/rendez-vous'], { queryParams: { typeService: typeService.id } });
-    this.menuService.closeMenu();
-  }
-
-  logout() {
+  async logout() {
     // Logique de déconnexion
     console.log('Déconnexion...');
+    await this.menuService.closeMenu();
     this.router.navigate(['/login']);
-    this.menuService.closeMenu();
   }
 }

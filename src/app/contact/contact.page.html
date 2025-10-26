@@ -1,0 +1,99 @@
+<ion-header [translucent]="true" class="zen-header">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" class="back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="zen-title">
+      Contactez-nous
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="contact-container">
+    <!-- Header avec logo -->
+    <div class="contact-header">
+      <div class="logo-container" *ngIf="societe?.logo">
+        <img [src]="societe?.logo" [alt]="societe?.nom" class="contact-logo">
+      </div>
+      <h2>{{ societe?.nom || 'Me Time' }}</h2>
+      <p class="contact-subtitle">{{ societe?.description || 'Votre moment de bien-être' }}</p>
+    </div>
+
+    <!-- Informations de contact -->
+    <div class="contact-info">
+      <!-- Téléphones -->
+      <div class="contact-card" 
+           *ngFor="let telephone of societe?.telephones" 
+           (click)="callPhone(telephone.numero)">
+        <div class="contact-icon phone">
+          <span>📞</span>
+        </div>
+        <div class="contact-details">
+          <h3>{{ telephone.type | titlecase }}</h3>
+          <p>{{ telephone.numero }}</p>
+          <span class="contact-action">Appeler maintenant</span>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="contact-card" *ngIf="societe?.email" (click)="sendEmail(societe?.email!)">
+        <div class="contact-icon email">
+          <span>✉️</span>
+        </div>
+        <div class="contact-details">
+          <h3>Email</h3>
+          <p>{{ societe?.email }}</p>
+          <span class="contact-action">Envoyer un email</span>
+        </div>
+      </div>
+
+      <!-- Adresses -->
+      <div class="contact-card" 
+           *ngFor="let adresse of societe?.adresses" 
+           (click)="openLocation(adresse.adresse + ', ' + adresse.ville)">
+        <div class="contact-icon location">
+          <span>📍</span>
+        </div>
+        <div class="contact-details">
+          <h3>{{ adresse.type | titlecase }}</h3>
+          <p>{{ adresse.adresse }}, {{ adresse.ville }}</p>
+          <span class="contact-action">Voir sur la carte</span>
+        </div>
+      </div>
+
+      <!-- Site Web -->
+      <div class="contact-card" *ngIf="societe?.siteWeb" (click)="openWebsite(societe?.siteWeb!)">
+        <div class="contact-icon website">
+          <span>🌐</span>
+        </div>
+        <div class="contact-details">
+          <h3>Site Web</h3>
+          <p>{{ societe?.siteWeb }}</p>
+          <span class="contact-action">Visiter le site</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message si aucune information -->
+    <div class="no-contact-info" *ngIf="(!societe?.telephones || societe?.telephones?.length === 0) && !societe?.email && (!societe?.adresses || societe?.adresses?.length === 0)">
+      <div class="empty-icon">📋</div>
+      <h3>Informations de contact</h3>
+      <p>Les informations de contact ne sont pas encore configurées.</p>
+      <ion-button 
+        fill="outline" 
+        (click)="goBack()"
+        class="config-button">
+        Retour
+      </ion-button>
+    </div>
+
+    <!-- Section d'aide -->
+    <div class="help-section">
+      <div class="help-card">
+        <h4>💡 Besoin d'aide ?</h4>
+        <p>Notre équipe est là pour vous accompagner dans votre expérience Me Time.</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

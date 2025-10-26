@@ -56,40 +56,32 @@
 
     <!-- Menu Content -->
     <ion-content class="menu-content">
-      <ion-list class="menu-list">
-        <!-- Types de Service -->
-        <div class="menu-section" *ngIf="typesService.length > 0">
-          <div class="section-title">Nos Services</div>
-          <ion-item 
-            *ngFor="let typeService of typesService" 
-            button 
-            (click)="navigateToTypeService(typeService)" 
-            class="menu-item service-item">
-            <div 
-              slot="start" 
-              class="service-color-indicator" 
-              [style.background-color]="typeService.couleur || '#e8b4b8'">
-            </div>
-            <ion-label class="menu-label">{{ typeService.nom }}</ion-label>
-            <div slot="end" class="service-price">{{ typeService.prix }} MAD</div>
-          </ion-item>
-        </div>
+      <div class="menu-items">
+        <ion-item button (click)="navigateToDashboard()" class="menu-item">
+          <ion-icon name="analytics-outline" slot="start"></ion-icon>
+          <ion-label>Dashboard</ion-label>
+        </ion-item>
 
-        <!-- Séparateur -->
-        <div class="menu-separator" *ngIf="typesService.length > 0"></div>
+        <ion-item button (click)="navigateToServices()" class="menu-item">
+          <ion-icon name="briefcase-outline" slot="start"></ion-icon>
+          <ion-label>Nos Services</ion-label>
+        </ion-item>
 
-        <!-- Personnel -->
         <ion-item button (click)="navigateToPersonnel()" class="menu-item">
-          <ion-icon name="people-outline" slot="start" class="menu-icon"></ion-icon>
-          <ion-label class="menu-label">Personnel</ion-label>
+          <ion-icon name="people-outline" slot="start"></ion-icon>
+          <ion-label>Personnel</ion-label>
         </ion-item>
-        
-        <!-- Settings -->
+
+        <ion-item button (click)="navigateToContact()" class="menu-item">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-label>Contactez-nous</ion-label>
+        </ion-item>
+
         <ion-item button (click)="navigateToSettings()" class="menu-item">
-          <ion-icon name="settings-outline" slot="start" class="menu-icon"></ion-icon>
-          <ion-label class="menu-label">Paramètres</ion-label>
+          <ion-icon name="settings-outline" slot="start"></ion-icon>
+          <ion-label>Paramètres</ion-label>
         </ion-item>
-      </ion-list>
+      </div>
 
       <!-- Menu Footer -->
       <div class="menu-footer">

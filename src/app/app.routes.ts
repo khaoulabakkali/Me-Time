@@ -6,6 +6,10 @@ export const routes: Routes = [
     loadComponent: () => import('./login/login.component').then(m => m.LoginComponent)
   },
   {
+    path: 'dashboard',
+    loadComponent: () => import('./dashboard/dashboard.page').then(m => m.DashboardPage)
+  },
+  {
     path: 'home',
     loadComponent: () => import('./tab1/tab1.page').then(m => m.HomePage)
   },
@@ -42,6 +46,10 @@ export const routes: Routes = [
     loadComponent: () => import('./settings/societe/societe.page').then(m => m.SocietePage)
   },
   {
+    path: 'contact',
+    loadComponent: () => import('./contact/contact.page').then(m => m.ContactPage)
+  },
+  {
     path: 'rendez-vous',
     loadComponent: () => import('./rendez-vous/rendez-vous-list.page').then(m => m.RendezVousListPage)
   },
@@ -55,7 +63,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: '/home',
+    redirectTo: '/dashboard',
     pathMatch: 'full'
   },
 ];
