@@ -1,0 +1,128 @@
+<ion-content class="login-content">
+  <div class="login-container">
+    <!-- Background decorative elements -->
+    <div class="background-decoration"></div>
+
+    <!-- Main login card -->
+    <div class="login-card">
+      <!-- Header section -->
+      <div class="login-header">
+        <div class="logo-container">
+          <div class="logo-circle">
+            <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- Femme zen avec cheveux fluides - version login -->
+              
+              <!-- Visage principal -->
+              <path d="M 35 25 Q 30 20 30 35 Q 30 50 35 60 Q 40 70 50 70 Q 60 70 65 60 Q 70 50 70 35 Q 70 20 65 25 Q 60 22 50 22 Q 40 22 35 25 Z" fill="white" opacity="0.95"/>
+              
+              <!-- Cheveux fluides (côté gauche) -->
+              <path d="M 30 25 Q 20 15 15 20 Q 10 25 12 35 Q 15 45 20 55 Q 25 65 30 70 Q 35 75 40 70 Q 35 65 32 55 Q 30 45 30 35" fill="white" opacity="0.8"/>
+              
+              <!-- Cheveux fluides (dessus et arrière) -->
+              <path d="M 35 25 Q 40 10 50 8 Q 60 10 65 25 Q 70 15 75 20 Q 80 25 78 35 Q 75 30 70 28 Q 65 25 60 25 Q 55 22 50 22 Q 45 22 40 25 Q 35 25 35 25" fill="white" opacity="0.85"/>
+              
+              <!-- Cheveux fluides (côté droit) -->
+              <path d="M 70 35 Q 75 45 78 55 Q 80 65 85 70 Q 90 75 85 80 Q 80 82 75 78 Q 70 70 68 60 Q 70 50 70 40 Q 70 35 70 35" fill="white" opacity="0.7"/>
+              
+              <!-- Cheveux longs fluides (extension) -->
+              <path d="M 15 20 Q 8 25 5 35 Q 3 45 8 55 Q 12 65 18 70 Q 25 75 30 70" fill="white" opacity="0.6"/>
+              <path d="M 85 70 Q 90 75 95 80 Q 92 85 88 82 Q 85 78 82 75" fill="white" opacity="0.6"/>
+              
+              <!-- Sourcils délicats -->
+              <path d="M 38 32 Q 43 30 48 32" fill="none" stroke="white" stroke-width="1.5" opacity="0.6"/>
+              <path d="M 52 32 Q 57 30 62 32" fill="none" stroke="white" stroke-width="1.5" opacity="0.6"/>
+              
+              <!-- Cils -->
+              <path d="M 40 35 Q 42 33 44 35 Q 46 33 48 35" fill="none" stroke="white" stroke-width="1" opacity="0.7"/>
+              <path d="M 52 35 Q 54 33 56 35 Q 58 33 60 35" fill="none" stroke="white" stroke-width="1" opacity="0.7"/>
+              
+              <!-- Lèvres roses -->
+              <path d="M 45 50 Q 50 53 55 50 Q 52 55 50 54 Q 48 55 45 50" fill="#ff6b8a" opacity="0.9"/>
+              
+              <!-- Petits cœurs décoratifs -->
+              <path d="M 20 65 Q 18 63 16 65 Q 18 67 20 65 Q 22 67 24 65 Q 22 63 20 65" fill="white" opacity="0.6"/>
+              <path d="M 80 25 Q 78 23 76 25 Q 78 27 80 25 Q 82 27 84 25 Q 82 23 80 25" fill="white" opacity="0.5"/>
+              
+              <!-- Détails cheveux (texture) -->
+              <path d="M 42 15 Q 50 12 58 15 Q 65 18 70 22" fill="none" stroke="white" stroke-width="1" opacity="0.5"/>
+              <path d="M 22 40 Q 18 45 16 50 Q 15 55 18 60" fill="none" stroke="white" stroke-width="1" opacity="0.4"/>
+              <path d="M 78 40 Q 82 45 84 50 Q 85 55 82 60" fill="none" stroke="white" stroke-width="1" opacity="0.4"/>
+              
+              <!-- Mèches supplémentaires -->
+              <path d="M 25 30 Q 20 35 18 42 Q 20 48 25 45" fill="white" opacity="0.5"/>
+              <path d="M 75 30 Q 80 35 82 42 Q 80 48 75 45" fill="white" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <h1 class="welcome-title">Bienvenue</h1>
+        <p class="welcome-subtitle">Connectez-vous à votre espace zen</p>
+      </div>
+
+      <!-- Login form -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <!-- Email field -->
+        <div class="input-group">
+          <div class="input-container">
+            <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="Adresse email"
+              class="form-input"
+              [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+            />
+          </div>
+          <div class="error-message" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            <span *ngIf="loginForm.get('email')?.errors?.['required']">L'email est requis</span>
+            <span *ngIf="loginForm.get('email')?.errors?.['email']">Format d'email invalide</span>
+          </div>
+        </div>
+
+        <!-- Password field -->
+        <div class="input-group">
+          <div class="input-container">
+            <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Mot de passe"
+              class="form-input"
+              [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePasswordVisibility()"
+            >
+              <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
+          </div>
+          <div class="error-message" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <span *ngIf="loginForm.get('password')?.errors?.['required']">Le mot de passe est requis</span>
+            <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Minimum 6 caractères</span>
+          </div>
+        </div>
+
+        <!-- Login button -->
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="isLoading"
+        >
+          <span *ngIf="!isLoading">Se connecter</span>
+          <div *ngIf="isLoading" class="loading-spinner">
+            <div class="spinner"></div>
+            <span>Connexion...</span>
+          </div>
+        </button>
+
+
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="login-footer">
+      <p class="footer-text"> 2024 Me Time - Votre moment de bien-être zen</p>
+    </div>
+  </div>
+</ion-content>

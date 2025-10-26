@@ -1,0 +1,177 @@
+<ion-header [translucent]="true" class="zen-header">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/settings" class="back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="zen-title">
+      Types de Service
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="addTypeService()" class="add-button">
+        <span class="add-icon">+</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Statistiques -->
+  <div class="stats-container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ stats.total }}</span>
+          <span class="stat-label">Total</span>
+        </div>
+      </div>
+      
+      <div class="stat-card active">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ stats.actifs }}</span>
+          <span class="stat-label">Actifs</span>
+        </div>
+      </div>
+      
+      <div class="stat-card inactive">
+        <div class="stat-icon">⏸️</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ stats.inactifs }}</span>
+          <span class="stat-label">Inactifs</span>
+        </div>
+      </div>
+      
+      <div class="stat-card price">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ formatPrice(stats.prixMoyen) }}</span>
+          <span class="stat-label">Prix Moyen</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="search-container">
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange()"
+      placeholder="Rechercher un type de service..."
+      class="zen-searchbar">
+    </ion-searchbar>
+  </div>
+
+  <!-- Pull to refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Chargement...</p>
+  </div>
+
+  <!-- Liste des types de service -->
+  <div class="services-list" *ngIf="!isLoading">
+    <!-- Message si aucun type de service -->
+    <div *ngIf="filteredTypesService.length === 0" class="empty-state">
+      <div class="empty-icon">🎯</div>
+      <h3>Aucun type de service trouvé</h3>
+      <p *ngIf="searchTerm">Aucun résultat pour "{{ searchTerm }}"</p>
+      <p *ngIf="!searchTerm">Commencez par ajouter votre premier type de service</p>
+      <ion-button (click)="addTypeService()" class="zen-button" *ngIf="!searchTerm">
+        <span slot="start" class="button-add-icon">+</span>
+        Ajouter un type de service
+      </ion-button>
+    </div>
+
+    <!-- Grille des types de service -->
+    <div class="services-grid" *ngIf="filteredTypesService.length > 0">
+      <div 
+        *ngFor="let service of filteredTypesService" 
+        class="service-card"
+        [class.inactive]="!service.actif">
+        
+        <!-- Header avec couleur et statut -->
+        <div class="card-header">
+          <div class="color-indicator" [style.background-color]="service.couleur || '#e8b4b8'"></div>
+          
+          <div class="service-info">
+            <h3 class="service-name">{{ service.nom }}</h3>
+            <p class="service-description" *ngIf="service.description">{{ service.description }}</p>
+          </div>
+
+          <div class="status-badge" [class.active]="service.actif" [class.inactive]="!service.actif">
+            {{ service.actif ? 'Actif' : 'Inactif' }}
+          </div>
+        </div>
+
+        <!-- Détails du service -->
+        <div class="card-content">
+          <div class="service-details">
+            <div class="detail-item">
+              <span class="detail-icon">💰</span>
+              <div class="detail-info">
+                <span class="detail-label">Prix</span>
+                <span class="detail-value price">{{ formatPrice(service.prix) }}</span>
+              </div>
+            </div>
+            
+            <div class="detail-item">
+              <span class="detail-icon">⏱️</span>
+              <div class="detail-info">
+                <span class="detail-label">Durée</span>
+                <span class="detail-value">{{ formatDuration(service.duree) }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-meta" *ngIf="service.dateCreation">
+            <span class="meta-icon">🕐</span>
+            <span class="meta-text">
+              Créé le {{ service.dateCreation | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="card-actions">
+          <ion-button 
+            fill="clear" 
+            size="small" 
+            class="action-btn toggle-btn"
+            (click)="toggleStatus(service)">
+            <span class="action-icon">
+              {{ service.actif ? '⏸️' : '▶️' }}
+            </span>
+          </ion-button>
+          
+          <ion-button 
+            fill="clear" 
+            size="small" 
+            class="action-btn edit-btn"
+            (click)="editTypeService(service)">
+            <span class="edit-icon">✏️</span>
+          </ion-button>
+          
+          <ion-button 
+            fill="clear" 
+            size="small" 
+            class="action-btn delete-btn"
+            (click)="deleteTypeService(service)">
+            <span class="delete-icon">🗑️</span>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bouton flottant pour ajouter -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="addTypeService()" class="zen-fab">
+      <span class="fab-add-icon">+</span>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

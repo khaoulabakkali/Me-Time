@@ -1,0 +1,9 @@
+Ce dossier explore-container n'est plus utilisé et peut être supprimé manuellement.
+
+Fichiers obsolètes :
+- explore-container.component.ts (vidé)
+- explore-container.component.html (vidé)
+- explore-container.component.scss (vide)
+- explore-container.component.spec.ts (test obsolète)
+
+Ce composant était utilisé par les anciens tabs et n'est plus nécessaire dans Me Time.

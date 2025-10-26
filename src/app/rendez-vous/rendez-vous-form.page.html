@@ -1,0 +1,251 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-button (click)="cancel()" class="cancel-button">
+        <ion-icon name="arrow-back" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title class="zen-title">
+      {{ isEditMode ? 'Modifier le rendez-vous' : 'Ajouter un rendez-vous' }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="zen-content">
+  <div class="form-container">
+    
+    <!-- En-tête du formulaire -->
+    <div class="form-header">
+      <div class="header-icon">📅</div>
+      <h1 class="header-title">{{ isEditMode ? 'Modifier le rendez-vous' : 'Ajouter un rendez-vous' }}</h1>
+      <p class="header-subtitle">Remplissez les informations du rendez-vous</p>
+    </div>
+
+    <form [formGroup]="rendezVousForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Section Informations Client -->
+      <div class="form-section">
+        <h3 class="section-title">Informations Client</h3>
+        
+        <div class="input-group">
+          <label class="input-label">Numéro de téléphone</label>
+          <ion-item class="zen-item" [class.error]="numeroTelephoneError">
+            <ion-input
+              formControlName="numeroTelephone"
+              type="tel"
+              placeholder="Ex: 06 12 34 56 78"
+              class="zen-input">
+            </ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="numeroTelephoneError">{{ numeroTelephoneError }}</div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Client</label>
+          <ion-item class="zen-item" [class.error]="nomClientError">
+            <ion-input
+              formControlName="nomClient"
+              type="text"
+              placeholder="Nom du client"
+              class="zen-input">
+            </ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="nomClientError">{{ nomClientError }}</div>
+        </div>
+      </div>
+
+      <!-- Section Services -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Services</h3>
+          <ion-button 
+            type="button"
+            fill="outline" 
+            size="small"
+            (click)="addService()"
+            class="add-service-btn">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Ajouter un service
+          </ion-button>
+        </div>
+
+        <!-- Liste des services sélectionnés -->
+        <div class="services-list" *ngIf="selectedServices.length > 0">
+          <div 
+            *ngFor="let service of selectedServices; let i = index" 
+            class="service-item">
+            
+            <div class="service-main">
+              <div class="service-info">
+                <div class="service-header">
+                  <span class="service-label">Service {{ i + 1 }}</span>
+                  <ion-button 
+                    fill="clear" 
+                    size="small"
+                    (click)="removeService(i)"
+                    class="remove-service-btn">
+                    <ion-icon name="close" slot="icon-only"></ion-icon>
+                  </ion-button>
+                </div>
+                
+                <div class="service-details">
+                  <div class="service-type">
+                    <div 
+                      class="service-color" 
+                      [style.background-color]="getServiceById(service.typeServiceId)?.couleur || '#e8b4b8'">
+                    </div>
+                    <span class="service-name">{{ getServiceById(service.typeServiceId)?.nom }}</span>
+                  </div>
+                  
+                  <div class="service-personnel">
+                    <span class="personnel-name">
+                      {{ getPersonnelById(service.personnelId)?.prenom }} 
+                      {{ getPersonnelById(service.personnelId)?.nom }}
+                    </span>
+                    <ion-button 
+                      fill="clear" 
+                      size="small"
+                      class="edit-personnel-btn">
+                      <ion-icon name="create" slot="icon-only"></ion-icon>
+                    </ion-button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="service-meta">
+                <div class="service-price">{{ service.prix }} MAD</div>
+                <div class="service-duration">{{ service.duree }}min</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message si aucun service -->
+        <div class="no-services" *ngIf="selectedServices.length === 0">
+          <div class="no-services-icon">🎯</div>
+          <p>Aucun service sélectionné</p>
+          <small>Cliquez sur "Ajouter un service" pour commencer</small>
+        </div>
+
+        <!-- Résumé des services -->
+        <div class="services-summary" *ngIf="selectedServices.length > 0">
+          <div class="summary-item">
+            <span class="summary-label">Total :</span>
+            <span class="summary-value">{{ getTotalPrice() }} MAD</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Durée :</span>
+            <span class="summary-value">{{ getTotalDuration() }}min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Date et Heure -->
+      <div class="form-section">
+        <h3 class="section-title">Date du rendez-vous</h3>
+        
+        <div class="input-group">
+          <label class="input-label">Date du rendez-vous</label>
+          <div class="date-input-container">
+            <ion-item class="zen-item date-display-item" [class.error]="dateRendezVousError">
+              <ion-input
+                formControlName="dateRendezVous"
+                type="text"
+                readonly="true"
+                [value]="getFormattedDate()"
+                placeholder="Sélectionner une date"
+                class="zen-input date-display">
+              </ion-input>
+              <ion-button 
+                slot="end" 
+                fill="clear" 
+                (click)="openDatePicker()"
+                class="calendar-button">
+                <ion-icon name="calendar-outline"></ion-icon>
+              </ion-button>
+            </ion-item>
+            
+            <!-- Input caché pour le calendrier -->
+            <input
+              #datePickerInput
+              type="date"
+              [min]="minDate"
+              [max]="maxDate"
+              (change)="onDateChange($event)"
+              class="hidden-date-input">
+          </div>
+          <div class="error-message" *ngIf="dateRendezVousError">{{ dateRendezVousError }}</div>
+        </div>
+
+        <div class="time-section">
+          <div class="input-group">
+            <label class="input-label">Heure de début</label>
+            <ion-item class="zen-item" [class.error]="heureDebutError">
+              <ion-input
+                formControlName="heureDebut"
+                type="time"
+                placeholder="10:00"
+                (ionInput)="onStartTimeChange()"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+            <div class="error-message" *ngIf="heureDebutError">{{ heureDebutError }}</div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Heure de fin</label>
+            <ion-item class="zen-item" [class.error]="heureFinError">
+              <ion-input
+                formControlName="heureFin"
+                type="time"
+                placeholder="12:30"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+            <div class="error-message" *ngIf="heureFinError">{{ heureFinError }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Notes -->
+      <div class="form-section">
+        <h3 class="section-title">Notes (optionnel)</h3>
+        
+        <div class="input-group">
+          <ion-item class="zen-item textarea-item">
+            <ion-textarea
+              formControlName="notes"
+              placeholder="Notes ou commentaires sur le rendez-vous..."
+              rows="3"
+              class="zen-textarea">
+            </ion-textarea>
+          </ion-item>
+        </div>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="form-actions">
+        <ion-button 
+          type="button" 
+          fill="outline" 
+          (click)="cancel()" 
+          class="zen-button cancel-btn"
+          [disabled]="isSubmitting">
+          Annuler
+        </ion-button>
+        
+        <ion-button 
+          type="submit" 
+          class="zen-button submit-btn"
+          [disabled]="!rendezVousForm.valid || selectedServices.length === 0 || isSubmitting">
+          <ion-spinner *ngIf="isSubmitting" name="crescent"></ion-spinner>
+          <span *ngIf="!isSubmitting">
+            {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+          </span>
+        </ion-button>
+      </div>
+
+    </form>
+  </div>
+</ion-content>

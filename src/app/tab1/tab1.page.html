@@ -1,17 +1,51 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 1
+<ion-header [translucent]="true" class="zen-header">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button class="menu-button" color="primary" menu="main-menu"></ion-menu-button>
+      <ion-button fill="clear" (click)="openMenu()" class="custom-menu-button">
+        <ion-icon name="menu-outline" color="primary"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="zen-title">
+      Me Time
     </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="notification-button">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <ion-badge class="notification-badge">2</ion-badge>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <div class="home-content">
+    <div class="welcome-section">
+      <h2>Bienvenue dans Me Time</h2>
+      <p>Votre moment de bien-être zen</p>
+    </div>
+    
+    <div class="quick-actions">
+      <ion-card class="zen-card action-card">
+        <ion-card-header>
+          <ion-card-title>Gestion</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-button expand="block" class="zen-button" style="margin-bottom: 12px;" routerLink="/rendez-vous">
+            <ion-icon name="calendar-outline" slot="start"></ion-icon>
+            Rendez-vous
+          </ion-button>
+          <ion-button expand="block" class="zen-button" style="margin-bottom: 12px;" routerLink="/personnel">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            Personnel
+          </ion-button>
+          <ion-button expand="block" class="zen-button" routerLink="/settings">
+            <ion-icon name="settings-outline" slot="start"></ion-icon>
+            Paramètres
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
 </ion-content>

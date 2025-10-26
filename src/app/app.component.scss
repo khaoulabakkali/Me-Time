@@ -1,0 +1,384 @@
+// FICHIER OBSOLÈTE - Styles déplacés vers global.scss
+// Tous les styles du menu zen sont maintenant dans src/global.scss
+// Ce fichier peut être vidé ou supprimé
+
+/* Les styles suivants ont été déplacés vers global.scss :
+.zen-menu {
+  --background: linear-gradient(180deg, #faf9f7 0%, #f8e8ea 50%, #f4d2d7 100%);
+  --width: 300px;
+  box-shadow: 4px 0 20px rgba(244, 210, 215, 0.3);
+  border-right: 1px solid rgba(244, 210, 215, 0.2);
+  
+  .menu-header {
+    --background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 232, 234, 0.8) 100%);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(244, 210, 215, 0.2);
+    border-bottom: 1px solid rgba(244, 210, 215, 0.3);
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #f4d2d7, transparent);
+    }
+  }
+
+  .menu-header-content {
+    padding: 20px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .menu-logo-circle {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #f4d2d7 0%, #e8b4b8 50%, #d4a5aa 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+      0 6px 16px rgba(244, 210, 215, 0.4),
+      0 2px 4px rgba(244, 210, 215, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    position: relative;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      right: 2px;
+      bottom: 2px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+      pointer-events: none;
+    }
+  }
+
+  .menu-logo-icon {
+    width: 28px;
+    height: 28px;
+    color: white;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  }
+
+  .menu-user-info {
+    flex: 1;
+  }
+
+  .menu-title {
+    font-size: 19px;
+    font-weight: 500;
+    color: #5d4e75;
+    margin: 0 0 4px 0;
+    font-family: 'Georgia', serif;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.3px;
+  }
+
+  .menu-subtitle {
+    font-size: 13px;
+    color: #8b7d93;
+    margin: 0;
+    opacity: 0.9;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .menu-content {
+    --background: transparent;
+  }
+
+  .menu-list {
+    background: transparent;
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 200px;
+  }
+
+  .menu-item {
+    --background: transparent;
+    --color: #5d4e75;
+    --border-radius: 16px;
+    margin: 12px 16px;
+    border-radius: 16px;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    &:hover {
+      --background: linear-gradient(135deg, rgba(244, 210, 215, 0.15) 0%, rgba(232, 180, 184, 0.25) 100%);
+      transform: translateX(6px) scale(1.02);
+      box-shadow: 
+        0 4px 12px rgba(244, 210, 215, 0.3),
+        0 2px 4px rgba(244, 210, 215, 0.2);
+      
+      &::before {
+        left: 100%;
+      }
+    }
+
+    &.ion-activated {
+      --background: linear-gradient(135deg, rgba(244, 210, 215, 0.25) 0%, rgba(232, 180, 184, 0.35) 100%);
+      transform: translateX(4px);
+    }
+  }
+
+  .menu-icon {
+    color: #e8b4b8;
+    font-size: 22px;
+    margin-right: 12px;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 1px 2px rgba(232, 180, 184, 0.3));
+  }
+
+  .menu-label {
+    color: #5d4e75;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .menu-item:hover {
+    .menu-icon {
+      color: #d4a5aa;
+      transform: scale(1.1);
+      filter: drop-shadow(0 2px 4px rgba(232, 180, 184, 0.4));
+    }
+    
+    .menu-label {
+      color: #4a3d5c;
+      font-weight: 600;
+    }
+  }
+
+  .menu-arrow {
+    color: #8b7d93;
+    font-size: 16px;
+    opacity: 0.6;
+  }
+
+  .menu-badge {
+    --background: #e8b4b8;
+    --color: white;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .menu-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #f4d2d7, transparent);
+    margin: 16px 24px;
+    opacity: 0.6;
+  }
+
+  .menu-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 232, 234, 0.9) 100%);
+    backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(244, 210, 215, 0.4);
+    padding: 16px 0;
+    box-shadow: 0 -2px 10px rgba(244, 210, 215, 0.2);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #f4d2d7, transparent);
+    }
+  }
+
+  .logout-item {
+    margin: 0 16px 12px 16px;
+    border-radius: 16px;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(232, 180, 184, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .logout-icon {
+      color: #e8b4b8;
+      font-size: 20px;
+      transition: all 0.3s ease;
+      filter: drop-shadow(0 1px 2px rgba(232, 180, 184, 0.3));
+    }
+    
+    .logout-label {
+      color: #e8b4b8;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+      transition: all 0.3s ease;
+    }
+
+    &:hover {
+      --background: linear-gradient(135deg, rgba(232, 180, 184, 0.15) 0%, rgba(244, 210, 215, 0.2) 100%);
+      transform: translateX(4px) scale(1.02);
+      box-shadow: 0 4px 12px rgba(232, 180, 184, 0.3);
+      
+      &::before {
+        left: 100%;
+      }
+      
+      .logout-icon {
+        color: #d4a5aa;
+        transform: scale(1.1);
+      }
+      
+      .logout-label {
+        color: #d4a5aa;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .menu-version {
+    text-align: center;
+    padding: 8px;
+    
+    p {
+      font-size: 10px;
+      color: #8b7d93;
+      margin: 0;
+      opacity: 0.6;
+    }
+  }
+}
+
+// Animations du menu
+.zen-menu {
+  animation: slideInLeft 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  
+  .menu-header-content {
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+  }
+  
+  .menu-item {
+    animation: fadeInRight 0.5s ease-out both;
+    
+    &:nth-child(1) { animation-delay: 0.2s; }
+    &:nth-child(2) { animation-delay: 0.3s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+  }
+  
+  .menu-footer {
+    animation: fadeInUp 0.5s ease-out 0.4s both;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Effet de particules flottantes (optionnel)
+.zen-menu::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(244, 210, 215, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(232, 180, 184, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(244, 210, 215, 0.08) 1px, transparent 1px);
+  background-size: 50px 50px, 80px 80px, 60px 60px;
+  animation: floatingParticles 20s linear infinite;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@keyframes floatingParticles {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .zen-menu {
+    .menu-header-content {
+      padding: 16px 12px;
+    }
+    
+    .menu-logo-circle {
+      width: 45px;
+      height: 45px;
+    }
+    
+    .menu-logo-icon {
+      width: 22px;
+      height: 22px;
+    }
+    
+    .menu-title {
+      font-size: 16px;
+    }
+  }
+}

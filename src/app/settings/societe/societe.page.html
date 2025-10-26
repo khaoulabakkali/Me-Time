@@ -1,0 +1,468 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/settings" class="back-button"></ion-back-button>
+    </ion-buttons>
+    
+    <ion-title class="zen-title">
+      Informations Société
+    </ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="resetForm()" fill="clear" class="reset-button">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="zen-content">
+  <div class="form-container">
+    
+    <form [formGroup]="societeForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Section Logo -->
+      <div class="form-section">
+        <h3 class="section-title">Logo & Image</h3>
+        
+        <div class="logo-section">
+          <div class="logo-preview">
+            <div class="logo-container" [class.has-logo]="selectedLogo || societe?.logo">
+              <img 
+                *ngIf="selectedLogo || societe?.logo" 
+                [src]="selectedLogo || societe?.logo" 
+                alt="Logo société"
+                class="logo-image">
+              <div *ngIf="!selectedLogo && !societe?.logo" class="logo-placeholder">
+                <ion-icon name="business-outline"></ion-icon>
+                <span>Aucun logo</span>
+              </div>
+            </div>
+            
+            <div class="logo-actions">
+              <ion-button 
+                type="button"
+                fill="outline" 
+                size="small"
+                (click)="selectLogo()"
+                class="logo-button">
+                <ion-icon name="camera-outline" slot="start"></ion-icon>
+                {{ selectedLogo || societe?.logo ? 'Changer' : 'Ajouter' }}
+              </ion-button>
+              
+              <ion-button 
+                *ngIf="selectedLogo || societe?.logo"
+                type="button"
+                fill="clear" 
+                size="small"
+                (click)="removeLogo()"
+                class="remove-logo-button">
+                <ion-icon name="trash-outline" slot="start"></ion-icon>
+                Supprimer
+              </ion-button>
+            </div>
+          </div>
+          
+          <!-- Input file caché -->
+          <input 
+            #fileInput 
+            type="file" 
+            accept="image/*" 
+            (change)="onLogoSelected($event)"
+            class="hidden-file-input">
+        </div>
+      </div>
+
+      <!-- Section Informations Générales -->
+      <div class="form-section">
+        <h3 class="section-title">Informations Générales</h3>
+        
+        <div class="input-group">
+          <label class="input-label">Nom de la société *</label>
+          <ion-item class="zen-item" [class.error]="nomError">
+            <ion-input
+              formControlName="nom"
+              type="text"
+              placeholder="Me Time"
+              class="zen-input">
+            </ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="nomError">{{ nomError }}</div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Raison sociale</label>
+          <ion-item class="zen-item">
+            <ion-input
+              formControlName="raisonSociale"
+              type="text"
+              placeholder="Me Time SARL"
+              class="zen-input">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Secteur d'activité</label>
+            <ion-item class="zen-item">
+              <ion-input
+                formControlName="secteurActivite"
+                type="text"
+                placeholder="Beauté et Bien-être"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Forme juridique</label>
+            <ion-item class="zen-item">
+              <ion-select
+                formControlName="formeJuridique"
+                placeholder="Sélectionner"
+                class="zen-select">
+                <ion-select-option *ngFor="let type of typesJuridiques" [value]="type">
+                  {{ type }}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Informations Légales -->
+      <div class="form-section">
+        <h3 class="section-title">Informations Légales</h3>
+        
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">N° Registre Commerce</label>
+            <ion-item class="zen-item">
+              <ion-input
+                formControlName="numeroRegistreCommerce"
+                type="text"
+                placeholder="RC123456"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">N° TVA</label>
+            <ion-item class="zen-item">
+              <ion-input
+                formControlName="numeroTVA"
+                type="text"
+                placeholder="TVA123456"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">N° Patente</label>
+            <ion-item class="zen-item">
+              <ion-input
+                formControlName="numeroPatente"
+                type="text"
+                placeholder="P123456"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Capital (MAD)</label>
+            <ion-item class="zen-item" [class.error]="capitalError">
+              <ion-input
+                formControlName="capital"
+                type="number"
+                placeholder="100000"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+            <div class="error-message" *ngIf="capitalError">{{ capitalError }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Téléphones -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Numéros de Téléphone</h3>
+          <ion-button 
+            type="button"
+            fill="outline" 
+            size="small"
+            (click)="addTelephone()"
+            class="add-button">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Ajouter
+          </ion-button>
+        </div>
+
+        <div class="dynamic-list" formArrayName="telephones">
+          <div 
+            *ngFor="let telephone of telephonesArray.controls; let i = index" 
+            [formGroupName]="i"
+            class="dynamic-item">
+            
+            <div class="item-header">
+              <span class="item-label">Téléphone {{ i + 1 }}</span>
+              <ion-button 
+                *ngIf="telephonesArray.length > 1"
+                type="button"
+                fill="clear" 
+                size="small"
+                (click)="removeTelephone(i)"
+                class="remove-button">
+                <ion-icon name="close" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+            
+            <div class="item-content">
+              <div class="input-row">
+                <div class="input-group flex-2">
+                  <label class="input-label">Numéro *</label>
+                  <ion-item class="zen-item" [class.error]="getTelephoneError(i, 'numero')">
+                    <ion-input
+                      formControlName="numero"
+                      type="tel"
+                      placeholder="0522123456"
+                      class="zen-input">
+                    </ion-input>
+                  </ion-item>
+                  <div class="error-message" *ngIf="getTelephoneError(i, 'numero')">
+                    {{ getTelephoneError(i, 'numero') }}
+                  </div>
+                </div>
+
+                <div class="input-group flex-1">
+                  <label class="input-label">Type</label>
+                  <ion-item class="zen-item">
+                    <ion-select
+                      formControlName="type"
+                      class="zen-select">
+                      <ion-select-option *ngFor="let type of typesTelephone" [value]="type.value">
+                        {{ type.label }}
+                      </ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                </div>
+              </div>
+
+              <div class="checkbox-group">
+                <ion-checkbox
+                  formControlName="principal"
+                  (ionChange)="onTelephonePrincipalChange(i)"
+                  class="zen-checkbox">
+                </ion-checkbox>
+                <label class="checkbox-label">Numéro principal</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Adresses -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Adresses</h3>
+          <ion-button 
+            type="button"
+            fill="outline" 
+            size="small"
+            (click)="addAdresse()"
+            class="add-button">
+            <ion-icon name="add" slot="start"></ion-icon>
+            Ajouter
+          </ion-button>
+        </div>
+
+        <div class="dynamic-list" formArrayName="adresses">
+          <div 
+            *ngFor="let adresse of adressesArray.controls; let i = index" 
+            [formGroupName]="i"
+            class="dynamic-item">
+            
+            <div class="item-header">
+              <span class="item-label">Adresse {{ i + 1 }}</span>
+              <ion-button 
+                *ngIf="adressesArray.length > 1"
+                type="button"
+                fill="clear" 
+                size="small"
+                (click)="removeAdresse(i)"
+                class="remove-button">
+                <ion-icon name="close" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+            
+            <div class="item-content">
+              <div class="input-row">
+                <div class="input-group flex-1">
+                  <label class="input-label">Type</label>
+                  <ion-item class="zen-item">
+                    <ion-select
+                      formControlName="type"
+                      class="zen-select">
+                      <ion-select-option *ngFor="let type of typesAdresse" [value]="type.value">
+                        {{ type.label }}
+                      </ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                </div>
+
+                <div class="input-group flex-2">
+                  <label class="input-label">Nom (optionnel)</label>
+                  <ion-item class="zen-item">
+                    <ion-input
+                      formControlName="nom"
+                      type="text"
+                      placeholder="Succursale Centre-ville"
+                      class="zen-input">
+                    </ion-input>
+                  </ion-item>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label class="input-label">Adresse *</label>
+                <ion-item class="zen-item" [class.error]="getAdresseError(i, 'adresse')">
+                  <ion-input
+                    formControlName="adresse"
+                    type="text"
+                    placeholder="123 Avenue Mohammed V"
+                    class="zen-input">
+                  </ion-input>
+                </ion-item>
+                <div class="error-message" *ngIf="getAdresseError(i, 'adresse')">
+                  {{ getAdresseError(i, 'adresse') }}
+                </div>
+              </div>
+
+              <div class="input-row">
+                <div class="input-group flex-2">
+                  <label class="input-label">Ville *</label>
+                  <ion-item class="zen-item" [class.error]="getAdresseError(i, 'ville')">
+                    <ion-input
+                      formControlName="ville"
+                      type="text"
+                      placeholder="Casablanca"
+                      class="zen-input">
+                    </ion-input>
+                  </ion-item>
+                  <div class="error-message" *ngIf="getAdresseError(i, 'ville')">
+                    {{ getAdresseError(i, 'ville') }}
+                  </div>
+                </div>
+
+                <div class="input-group flex-1">
+                  <label class="input-label">Code postal</label>
+                  <ion-item class="zen-item">
+                    <ion-input
+                      formControlName="codePostal"
+                      type="text"
+                      placeholder="20000"
+                      class="zen-input">
+                    </ion-input>
+                  </ion-item>
+                </div>
+
+                <div class="input-group flex-1">
+                  <label class="input-label">Pays *</label>
+                  <ion-item class="zen-item" [class.error]="getAdresseError(i, 'pays')">
+                    <ion-input
+                      formControlName="pays"
+                      type="text"
+                      placeholder="Maroc"
+                      class="zen-input">
+                    </ion-input>
+                  </ion-item>
+                  <div class="error-message" *ngIf="getAdresseError(i, 'pays')">
+                    {{ getAdresseError(i, 'pays') }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="checkbox-group">
+                <ion-checkbox
+                  formControlName="principale"
+                  (ionChange)="onAdressePrincipaleChange(i)"
+                  class="zen-checkbox">
+                </ion-checkbox>
+                <label class="checkbox-label">Adresse principale</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Contact -->
+      <div class="form-section">
+        <h3 class="section-title">Contact & Communication</h3>
+        
+        <div class="input-group">
+          <label class="input-label">Email</label>
+          <ion-item class="zen-item" [class.error]="emailError">
+            <ion-input
+              formControlName="email"
+              type="email"
+              placeholder="contact@metime.ma"
+              class="zen-input">
+            </ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="emailError">{{ emailError }}</div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Site web</label>
+          <ion-item class="zen-item">
+            <ion-input
+              formControlName="siteWeb"
+              type="url"
+              placeholder="https://www.metime.ma"
+              class="zen-input">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Description</label>
+          <ion-item class="zen-item textarea-item">
+            <ion-textarea
+              formControlName="description"
+              placeholder="Description de votre entreprise..."
+              rows="3"
+              class="zen-textarea">
+            </ion-textarea>
+          </ion-item>
+        </div>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="form-actions">
+        <ion-button 
+          type="button" 
+          fill="outline" 
+          (click)="resetForm()" 
+          class="zen-button cancel-btn"
+          [disabled]="isSubmitting">
+          Annuler
+        </ion-button>
+        
+        <ion-button 
+          type="submit" 
+          class="zen-button submit-btn"
+          [disabled]="!societeForm.valid || isSubmitting">
+          <ion-spinner *ngIf="isSubmitting" name="crescent"></ion-spinner>
+          <span *ngIf="!isSubmitting">Sauvegarder</span>
+        </ion-button>
+      </div>
+
+    </form>
+  </div>
+</ion-content>

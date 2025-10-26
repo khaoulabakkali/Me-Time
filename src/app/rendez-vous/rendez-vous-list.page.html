@@ -1,0 +1,194 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="zen-toolbar">
+    <ion-title class="zen-title">
+      <div class="title-content">
+        <span class="title-icon">📅</span>
+        <span class="title-text">Rendez-vous</span>
+      </div>
+    </ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button 
+        (click)="addRendezVous()" 
+        class="add-button"
+        fill="solid">
+        <ion-icon name="add" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="zen-content">
+  <div class="content-container">
+    
+    <!-- En-tête avec recherche et filtres -->
+    <div class="header-section">
+      <div class="search-container">
+        <ion-searchbar
+          [(ngModel)]="searchTerm"
+          (ionInput)="onSearchChange()"
+          placeholder="Rechercher par client, téléphone ou service..."
+          class="zen-searchbar">
+        </ion-searchbar>
+      </div>
+      
+      <div class="filter-container">
+        <ion-select
+          [(ngModel)]="selectedFilter"
+          (ionChange)="onFilterChange()"
+          placeholder="Filtrer"
+          class="zen-select">
+          <ion-select-option 
+            *ngFor="let option of filterOptions" 
+            [value]="option.value">
+            {{ option.label }}
+          </ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+
+    <!-- Statistiques rapides -->
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-content">
+          <div class="stat-number">{{ rendezVous.length }}</div>
+          <div class="stat-label">Total</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-content">
+          <div class="stat-number">{{ getRendezVousAujourdhui() }}</div>
+          <div class="stat-label">Aujourd'hui</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-content">
+          <div class="stat-number">{{ getRendezVousConfirmes() }}</div>
+          <div class="stat-label">Confirmés</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Liste des rendez-vous -->
+    <div class="rendez-vous-list" *ngIf="!isLoading">
+      
+      <!-- Message si aucun rendez-vous -->
+      <div class="empty-state" *ngIf="filteredRendezVous.length === 0">
+        <div class="empty-icon">📅</div>
+        <h3>Aucun rendez-vous trouvé</h3>
+        <p *ngIf="searchTerm || selectedFilter !== 'tous'">
+          Essayez de modifier vos critères de recherche ou de filtrage
+        </p>
+        <p *ngIf="!searchTerm && selectedFilter === 'tous'">
+          Commencez par ajouter votre premier rendez-vous
+        </p>
+        <ion-button 
+          (click)="addRendezVous()" 
+          fill="outline" 
+          class="zen-button">
+          <ion-icon name="add" slot="start"></ion-icon>
+          Ajouter un rendez-vous
+        </ion-button>
+      </div>
+
+      <!-- Cartes des rendez-vous -->
+      <div 
+        *ngFor="let rendezVous of filteredRendezVous; trackBy: trackByRendezVousId" 
+        class="rendez-vous-card"
+        (click)="showRendezVousActions(rendezVous)">
+        
+        <!-- En-tête de la carte -->
+        <div class="card-header">
+          <div class="client-info">
+            <h3 class="client-name">{{ rendezVous.nomClient }}</h3>
+            <p class="client-phone">{{ rendezVous.numeroTelephone }}</p>
+          </div>
+          
+          <div class="status-badge">
+            <ion-chip 
+              [color]="getStatutColor(rendezVous.statut)"
+              class="status-chip">
+              <ion-icon [name]="getStatutIcon(rendezVous.statut)"></ion-icon>
+              <ion-label>{{ getStatutLabel(rendezVous.statut) }}</ion-label>
+            </ion-chip>
+          </div>
+        </div>
+
+        <!-- Informations de date et heure -->
+        <div class="datetime-info">
+          <div class="date-section">
+            <span class="date-icon">📅</span>
+            <span class="date-text">{{ formatDate(rendezVous.dateRendezVous) }}</span>
+          </div>
+          <div class="time-section">
+            <span class="time-icon">⏰</span>
+            <span class="time-text">{{ formatTime(rendezVous.heureDebut) }} - {{ formatTime(rendezVous.heureFin) }}</span>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="services-section">
+          <div class="services-header">
+            <span class="services-label">Services :</span>
+            <span class="services-count">{{ rendezVous.services.length }}</span>
+          </div>
+          
+          <div class="services-list">
+            <div 
+              *ngFor="let service of rendezVous.servicesDetails" 
+              class="service-item">
+              
+              <div class="service-main">
+                <div 
+                  class="service-color" 
+                  [style.background-color]="service.typeService.couleur">
+                </div>
+                
+                <div class="service-details">
+                  <span class="service-name">{{ service.typeService.nom }}</span>
+                  <span class="service-personnel">{{ service.personnel.prenom }} {{ service.personnel.nom }}</span>
+                </div>
+              </div>
+              
+              <div class="service-meta">
+                <span class="service-duration">{{ service.duree }}min</span>
+                <span class="service-price">{{ formatPrice(service.prix) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prix total et notes -->
+        <div class="card-footer">
+          <div class="total-section">
+            <span class="total-label">Total :</span>
+            <span class="total-price">{{ formatPrice(rendezVous.prixTotal) }}</span>
+            <span class="total-duration">({{ rendezVous.dureeTotal }}min)</span>
+          </div>
+          
+          <div class="notes-section" *ngIf="rendezVous.notes">
+            <span class="notes-icon">📝</span>
+            <span class="notes-text">{{ rendezVous.notes }}</span>
+          </div>
+        </div>
+
+        <!-- Indicateur de clic -->
+        <div class="click-indicator">
+          <ion-icon name="chevron-forward"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loader -->
+    <div class="loading-container" *ngIf="isLoading">
+      <ion-spinner name="crescent" class="zen-spinner"></ion-spinner>
+      <p>Chargement des rendez-vous...</p>
+    </div>
+
+  </div>
+</ion-content>

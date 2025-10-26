@@ -1,0 +1,542 @@
+// Variables Me Time
+:root {
+  --mk-powder-pink: #f8e8ea;
+  --mk-rose-gold: #e8b4b8;
+  --mk-deep-rose: #d4949a;
+  --mk-lavender: #8b7d93;
+  --mk-text-primary: #2d2d2d;
+  --mk-text-secondary: #666666;
+  --mk-background: #fefefe;
+}
+
+// Styles généraux
+.zen-content {
+  --background: linear-gradient(135deg, var(--mk-powder-pink) 0%, rgba(248, 232, 234, 0.3) 100%);
+}
+
+.form-container {
+  padding: 12px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+// En-tête du formulaire
+.form-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(244, 210, 215, 0.2);
+  
+  .header-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+  
+  .header-title {
+    color: var(--mk-text-primary);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+  
+  .header-subtitle {
+    color: var(--mk-text-secondary);
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.9;
+  }
+}
+
+// Sections du formulaire
+.form-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgba(244, 210, 215, 0.15);
+  border: 1px solid rgba(232, 180, 184, 0.2);
+  
+  .section-title {
+    color: var(--mk-text-primary);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    padding-bottom: 4px;
+    border-bottom: 2px solid rgba(232, 180, 184, 0.2);
+  }
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    
+    .section-title {
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+    
+    .add-button {
+      --border-color: var(--mk-rose-gold);
+      --color: var(--mk-rose-gold);
+      --border-radius: 20px;
+      height: 32px;
+      font-size: 12px;
+      
+      &:hover {
+        --background: rgba(232, 180, 184, 0.1);
+      }
+    }
+  }
+}
+
+// Groupes d'inputs
+.input-group {
+  margin-bottom: 12px;
+  
+  .input-label {
+    display: block;
+    color: var(--mk-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  
+  .zen-item {
+    --background: rgba(248, 232, 234, 0.2);
+    --border-radius: 12px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 0;
+    --min-height: 44px;
+    border: 2px solid rgba(232, 180, 184, 0.3);
+    border-radius: 12px;
+    margin-bottom: 2px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      border-color: rgba(232, 180, 184, 0.5);
+    }
+    
+    &.item-has-focus {
+      border-color: var(--mk-rose-gold);
+      box-shadow: 0 0 0 3px rgba(232, 180, 184, 0.2);
+    }
+    
+    &.error {
+      border-color: var(--ion-color-danger);
+      --background: rgba(var(--ion-color-danger-rgb), 0.05);
+    }
+    
+    .zen-input,
+    .zen-textarea,
+    .zen-select {
+      --color: var(--mk-text-primary);
+      --placeholder-color: var(--mk-text-secondary);
+      font-size: 16px;
+    }
+  }
+  
+  .textarea-item {
+    --min-height: auto;
+    
+    .zen-textarea {
+      min-height: 80px;
+    }
+  }
+  
+  .error-message {
+    color: var(--ion-color-danger);
+    font-size: 12px;
+    margin-top: 2px;
+    margin-left: 4px;
+  }
+}
+
+// Rangées d'inputs
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  
+  .flex-1 {
+    grid-column: span 1;
+  }
+  
+  .flex-2 {
+    grid-column: span 2;
+  }
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    
+    .flex-1,
+    .flex-2 {
+      grid-column: span 1;
+    }
+  }
+  
+  @media (min-width: 480px) and (max-width: 767px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    
+    .flex-2 {
+      grid-column: span 2;
+    }
+  }
+}
+
+// Section logo
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  
+  .logo-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    
+    .logo-container {
+      width: 100px;
+      height: 100px;
+      border: 3px dashed rgba(232, 180, 184, 0.4);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(248, 232, 234, 0.2);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      
+      &.has-logo {
+        border-style: solid;
+        border-color: var(--mk-rose-gold);
+        background: white;
+        box-shadow: 0 4px 12px rgba(232, 180, 184, 0.3);
+      }
+      
+      .logo-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 12px;
+      }
+      
+      .logo-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--mk-text-secondary);
+        text-align: center;
+        
+        ion-icon {
+          font-size: 32px;
+          opacity: 0.6;
+        }
+        
+        span {
+          font-size: 12px;
+          font-weight: 500;
+        }
+      }
+    }
+    
+    .logo-actions {
+      display: flex;
+      gap: 8px;
+      
+      .logo-button {
+        --border-color: var(--mk-rose-gold);
+        --color: var(--mk-rose-gold);
+        --border-radius: 20px;
+        height: 36px;
+        font-size: 13px;
+        
+        &:hover {
+          --background: rgba(232, 180, 184, 0.1);
+        }
+      }
+      
+      .remove-logo-button {
+        --color: var(--mk-text-secondary);
+        --border-radius: 20px;
+        height: 36px;
+        font-size: 13px;
+        
+        &:hover {
+          --color: var(--ion-color-danger);
+          --background: rgba(var(--ion-color-danger-rgb), 0.1);
+        }
+      }
+    }
+  }
+  
+  .hidden-file-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+// Listes dynamiques (téléphones, adresses)
+.dynamic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dynamic-item {
+  background: rgba(248, 232, 234, 0.3);
+  border: 1px solid rgba(232, 180, 184, 0.3);
+  border-radius: 14px;
+  padding: 14px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: var(--mk-rose-gold);
+    box-shadow: 0 2px 8px rgba(244, 210, 215, 0.2);
+  }
+  
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    
+    .item-label {
+      color: var(--mk-text-primary);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    
+    .remove-button {
+      --color: var(--mk-text-secondary);
+      --padding: 4px;
+      
+      &:hover {
+        --color: var(--ion-color-danger);
+      }
+    }
+  }
+  
+  .item-content {
+    .input-row {
+      margin-bottom: 10px;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// Groupes de checkboxes
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  
+  .zen-checkbox {
+    --checkmark-color: white;
+    --background-checked: var(--mk-rose-gold);
+    --border-color-checked: var(--mk-rose-gold);
+    --border-radius: 6px;
+  }
+  
+  .checkbox-label {
+    color: var(--mk-text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+}
+
+// Boutons d'action
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 0 4px;
+  
+  .zen-button {
+    flex: 1;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 24px;
+    text-transform: none;
+    
+    &.cancel-btn {
+      --border-color: var(--mk-text-secondary);
+      --color: var(--mk-text-secondary);
+      
+      &:hover {
+        --background: rgba(var(--mk-text-secondary-rgb), 0.1);
+      }
+    }
+    
+    &.submit-btn {
+      --background: linear-gradient(135deg, var(--mk-rose-gold), var(--mk-deep-rose));
+      --color: white;
+      
+      &:hover:not([disabled]) {
+        --background: linear-gradient(135deg, var(--mk-deep-rose), var(--mk-lavender));
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(232, 180, 184, 0.4);
+      }
+      
+      &[disabled] {
+        --background: var(--mk-text-secondary);
+        opacity: 0.6;
+      }
+      
+      ion-spinner {
+        margin-right: 8px;
+      }
+    }
+  }
+}
+
+// Toolbar
+.zen-toolbar {
+  --background: linear-gradient(135deg, var(--mk-powder-pink), rgba(248, 232, 234, 0.8));
+  --color: var(--mk-text-primary);
+  --border-color: rgba(232, 180, 184, 0.3);
+  
+  .zen-title {
+    font-weight: 600;
+  }
+  
+  .back-button,
+  .reset-button {
+    --color: var(--mk-text-secondary);
+    
+    ion-icon {
+      font-size: 24px;
+    }
+    
+    &:hover {
+      --color: var(--mk-rose-gold);
+    }
+  }
+}
+
+// Responsive
+@media (min-width: 768px) {
+  .form-container {
+    padding: 20px;
+  }
+  
+  .form-section {
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .form-actions {
+    justify-content: flex-end;
+    
+    .cancel-btn {
+      flex: none;
+      min-width: 120px;
+    }
+    
+    .submit-btn {
+      flex: none;
+      min-width: 160px;
+    }
+  }
+  
+  .input-row {
+    gap: 14px;
+  }
+  
+  .dynamic-item {
+    padding: 18px;
+  }
+  
+  .input-group {
+    margin-bottom: 14px;
+  }
+}
+
+// Mobile optimizations
+@media (max-width: 480px) {
+  .form-container {
+    padding: 8px;
+  }
+  
+  .form-section {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+  }
+  
+  .input-group {
+    margin-bottom: 10px;
+  }
+  
+  .dynamic-item {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  
+  .logo-container {
+    width: 80px !important;
+    height: 80px !important;
+  }
+  
+  .section-title {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  
+  .zen-item {
+    --min-height: 40px;
+  }
+  
+  .form-actions {
+    margin-top: 16px;
+    gap: 8px;
+  }
+}
+
+// Animations
+.form-section {
+  animation: slideInUp 0.3s ease-out;
+}
+
+.dynamic-item {
+  animation: fadeInScale 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

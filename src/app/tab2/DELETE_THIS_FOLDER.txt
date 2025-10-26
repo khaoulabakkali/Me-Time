@@ -1,0 +1,9 @@
+Ce dossier tab2 n'est plus utilisé et peut être supprimé manuellement.
+
+Fichiers obsolètes :
+- tab2.page.ts (vidé)
+- tab2.page.html (vidé)
+- tab2.page.scss (vide)
+- tab2.page.spec.ts (test obsolète)
+
+Ces fichiers ne sont plus référencés dans l'application Me Time.

@@ -1,0 +1,505 @@
+// Variables Me Time
+:root {
+  --mk-powder-pink: #f8e8ea;
+  --mk-rose-gold: #e8b4b8;
+  --mk-deep-rose: #d4949a;
+  --mk-lavender: #8b7d93;
+  --mk-text-primary: #2d2d2d;
+  --mk-text-secondary: #666666;
+  --mk-background: #fefefe;
+}
+
+// Styles généraux
+.zen-content {
+  --background: linear-gradient(135deg, var(--mk-powder-pink) 0%, rgba(248, 232, 234, 0.3) 100%);
+}
+
+.form-container {
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+// En-tête du formulaire
+.form-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(244, 210, 215, 0.2);
+  
+  .header-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+  
+  .header-title {
+    color: var(--mk-text-primary);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+  
+  .header-subtitle {
+    color: var(--mk-text-secondary);
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.9;
+  }
+}
+
+// Sections du formulaire
+.form-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(244, 210, 215, 0.15);
+  border: 1px solid rgba(232, 180, 184, 0.2);
+  
+  .section-title {
+    color: var(--mk-text-primary);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(232, 180, 184, 0.2);
+  }
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    
+    .section-title {
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+    
+    .add-service-btn {
+      --border-color: var(--mk-rose-gold);
+      --color: var(--mk-rose-gold);
+      --border-radius: 20px;
+      height: 32px;
+      font-size: 12px;
+      
+      &:hover {
+        --background: rgba(232, 180, 184, 0.1);
+      }
+    }
+  }
+}
+
+// Groupes d'inputs
+.input-group {
+  margin-bottom: 20px;
+  
+  .input-label {
+    display: block;
+    color: var(--mk-text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  .zen-item {
+    --background: rgba(248, 232, 234, 0.2);
+    --border-radius: 12px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 0;
+    --min-height: 48px;
+    border: 2px solid rgba(232, 180, 184, 0.3);
+    border-radius: 12px;
+    margin-bottom: 4px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      border-color: rgba(232, 180, 184, 0.5);
+    }
+    
+    &.item-has-focus {
+      border-color: var(--mk-rose-gold);
+      box-shadow: 0 0 0 3px rgba(232, 180, 184, 0.2);
+    }
+    
+    &.error {
+      border-color: var(--ion-color-danger);
+      --background: rgba(var(--ion-color-danger-rgb), 0.05);
+    }
+    
+    .zen-input,
+    .zen-textarea,
+    .zen-datetime {
+      --color: var(--mk-text-primary);
+      --placeholder-color: var(--mk-text-secondary);
+      font-size: 16px;
+    }
+    
+    // Styles spécifiques pour les inputs time et date
+    .zen-input[type="time"],
+    .zen-input[type="date"] {
+      --color: var(--mk-text-primary);
+      font-family: inherit;
+      font-weight: 500;
+      
+      &::-webkit-calendar-picker-indicator {
+        filter: invert(0.7);
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          background-color: rgba(232, 180, 184, 0.1);
+        }
+      }
+    }
+    
+    // Style spécifique pour l'input date
+    .zen-input[type="date"] {
+      &::-webkit-calendar-picker-indicator {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%23666' d='M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1H2zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5z'/%3e%3c/svg%3e");
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+
+// Styles pour le sélecteur de date personnalisé
+.date-input-container {
+  position: relative;
+  
+  .date-display-item {
+    .date-display {
+      cursor: pointer;
+      font-weight: 500;
+      
+      &[readonly] {
+        opacity: 1;
+        --color: var(--mk-text-primary);
+      }
+    }
+    
+    .calendar-button {
+      --color: var(--mk-rose-gold);
+      --padding: 8px;
+      margin: 0;
+      
+      ion-icon {
+        font-size: 20px;
+      }
+      
+      &:hover {
+        --background: rgba(232, 180, 184, 0.1);
+      }
+    }
+  }
+  
+  .hidden-date-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+.textarea-item {
+  --min-height: auto;
+  
+  .zen-textarea {
+    min-height: 80px;
+  }
+}
+
+.error-message {
+  color: var(--ion-color-danger);
+  font-size: 12px;
+  margin-top: 4px;
+  margin-left: 4px;
+}
+
+// Section services
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.service-item {
+  background: rgba(248, 232, 234, 0.3);
+  border: 1px solid rgba(232, 180, 184, 0.3);
+  border-radius: 16px;
+  padding: 16px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: var(--mk-rose-gold);
+    box-shadow: 0 2px 8px rgba(244, 210, 215, 0.2);
+  }
+}
+
+.service-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  
+  .service-info {
+    flex: 1;
+    
+    .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      
+      .service-label {
+        color: var(--mk-text-secondary);
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      
+      .remove-service-btn {
+        --color: var(--mk-text-secondary);
+        --padding: 4px;
+        
+        &:hover {
+          --color: var(--ion-color-danger);
+        }
+      }
+    }
+    
+    .service-details {
+      .service-type {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        
+        .service-color {
+          width: 4px;
+          height: 20px;
+          border-radius: 2px;
+        }
+        
+        .service-name {
+          color: var(--mk-text-primary);
+          font-size: 16px;
+          font-weight: 600;
+        }
+      }
+      
+      .service-personnel {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        
+        .personnel-name {
+          color: var(--mk-text-secondary);
+          font-size: 14px;
+        }
+        
+        .edit-personnel-btn {
+          --color: var(--mk-rose-gold);
+          --padding: 4px;
+        }
+      }
+    }
+  }
+  
+  .service-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    
+    .service-price {
+      color: var(--mk-rose-gold);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    
+    .service-duration {
+      color: var(--mk-text-secondary);
+      font-size: 12px;
+    }
+  }
+}
+
+// État vide des services
+.no-services {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--mk-text-secondary);
+  
+  .no-services-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    opacity: 0.7;
+  }
+  
+  p {
+    font-size: 16px;
+    margin: 0 0 8px 0;
+  }
+  
+  small {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+}
+
+// Résumé des services
+.services-summary {
+  background: linear-gradient(135deg, rgba(232, 180, 184, 0.1), rgba(244, 210, 215, 0.1));
+  border: 1px solid rgba(232, 180, 184, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  
+  .summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    .summary-label {
+      color: var(--mk-text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    
+    .summary-value {
+      color: var(--mk-rose-gold);
+      font-size: 18px;
+      font-weight: 700;
+    }
+  }
+}
+
+// Section temps
+.time-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+// Boutons d'action
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 0 4px;
+  
+  .zen-button {
+    flex: 1;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 24px;
+    text-transform: none;
+    
+    &.cancel-btn {
+      --border-color: var(--mk-text-secondary);
+      --color: var(--mk-text-secondary);
+      
+      &:hover {
+        --background: rgba(var(--mk-text-secondary-rgb), 0.1);
+      }
+    }
+    
+    &.submit-btn {
+      --background: linear-gradient(135deg, var(--mk-rose-gold), var(--mk-deep-rose));
+      --color: white;
+      
+      &:hover:not([disabled]) {
+        --background: linear-gradient(135deg, var(--mk-deep-rose), var(--mk-lavender));
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(232, 180, 184, 0.4);
+      }
+      
+      &[disabled] {
+        --background: var(--mk-text-secondary);
+        opacity: 0.6;
+      }
+      
+      ion-spinner {
+        margin-right: 8px;
+      }
+    }
+  }
+}
+
+// Toolbar
+.zen-toolbar {
+  --background: linear-gradient(135deg, var(--mk-powder-pink), rgba(248, 232, 234, 0.8));
+  --color: var(--mk-text-primary);
+  --border-color: rgba(232, 180, 184, 0.3);
+  
+  .zen-title {
+    font-weight: 600;
+  }
+  
+  .cancel-button {
+    --color: var(--mk-text-secondary);
+    
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+}
+
+// Responsive
+@media (min-width: 768px) {
+  .form-container {
+    padding: 32px;
+  }
+  
+  .form-section {
+    padding: 32px;
+  }
+  
+  .form-actions {
+    justify-content: flex-end;
+    
+    .cancel-btn {
+      flex: none;
+      min-width: 120px;
+    }
+    
+    .submit-btn {
+      flex: none;
+      min-width: 160px;
+    }
+  }
+  
+  .time-section {
+    gap: 24px;
+  }
+}
+
+// Animations
+.form-section {
+  animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

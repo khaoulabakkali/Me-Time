@@ -1,0 +1,199 @@
+<ion-header [translucent]="true" class="zen-header">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/settings/types-service" class="back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="zen-title">
+      {{ isEditMode ? 'Modifier Type de Service' : 'Nouveau Type de Service' }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="cancel()" class="cancel-button">
+        <span class="cancel-icon">×</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="form-container">
+    <form [formGroup]="typeServiceForm" (ngSubmit)="onSubmit()" class="service-form">
+      
+      <!-- Section Informations de base -->
+      <div class="form-section">
+        <h3 class="section-title">Informations de base</h3>
+        
+        <div class="form-row">
+          <ion-item class="zen-item" [class.item-error]="nomError">
+            <ion-label position="stacked">Nom du service *</ion-label>
+            <ion-input 
+              formControlName="nom" 
+              placeholder="Ex: Soin du visage"
+              class="zen-input">
+            </ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="nomError">{{ nomError }}</div>
+        </div>
+
+        <div class="form-row">
+          <ion-item class="zen-item">
+            <ion-label position="stacked">Description</ion-label>
+            <ion-textarea 
+              formControlName="description" 
+              placeholder="Description détaillée du service (optionnel)"
+              rows="3"
+              class="zen-input">
+            </ion-textarea>
+          </ion-item>
+        </div>
+      </div>
+
+      <!-- Section Tarification et durée -->
+      <div class="form-section">
+        <h3 class="section-title">Tarification et durée</h3>
+        
+        <div class="form-row-group">
+          <div class="form-row">
+            <ion-item class="zen-item" [class.item-error]="prixError">
+              <ion-label position="stacked">Prix (MAD) *</ion-label>
+              <ion-input 
+                formControlName="prix" 
+                type="number"
+                placeholder="250"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+            <div class="error-message" *ngIf="prixError">{{ prixError }}</div>
+            <div class="helper-text" *ngIf="typeServiceForm.get('prix')?.value">
+              {{ formatPrice(typeServiceForm.get('prix')?.value) }}
+            </div>
+          </div>
+
+          <div class="form-row">
+            <ion-item class="zen-item" [class.item-error]="dureeError">
+              <ion-label position="stacked">Durée (minutes) *</ion-label>
+              <ion-input 
+                formControlName="duree" 
+                type="number"
+                placeholder="60"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+            <div class="error-message" *ngIf="dureeError">{{ dureeError }}</div>
+            <div class="helper-text" *ngIf="typeServiceForm.get('duree')?.value">
+              {{ formatDuration(typeServiceForm.get('duree')?.value) }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Apparence -->
+      <div class="form-section">
+        <h3 class="section-title">Apparence</h3>
+        
+        <div class="form-row">
+          <div class="color-section">
+            <ion-label class="color-label">Couleur du service</ion-label>
+            
+            <div class="color-preview">
+              <div 
+                class="selected-color" 
+                [style.background-color]="typeServiceForm.get('couleur')?.value">
+              </div>
+              <span class="color-value">{{ typeServiceForm.get('couleur')?.value }}</span>
+            </div>
+            
+            <div class="color-palette">
+              <div 
+                *ngFor="let color of predefinedColors"
+                class="color-option"
+                [style.background-color]="color"
+                [class.selected]="typeServiceForm.get('couleur')?.value === color"
+                (click)="selectColor(color)">
+              </div>
+            </div>
+            
+            <ion-item class="zen-item color-input">
+              <ion-label position="stacked">Couleur personnalisée</ion-label>
+              <ion-input 
+                formControlName="couleur" 
+                type="color"
+                class="zen-input">
+              </ion-input>
+            </ion-item>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Statut -->
+      <div class="form-section">
+        <h3 class="section-title">Statut</h3>
+        
+        <div class="form-row">
+          <ion-item class="zen-item toggle-item">
+            <ion-label>
+              <h3>Service actif</h3>
+              <p>Le service sera disponible pour les réservations</p>
+            </ion-label>
+            <ion-toggle 
+              formControlName="actif" 
+              slot="end"
+              class="zen-toggle">
+            </ion-toggle>
+          </ion-item>
+        </div>
+      </div>
+
+      <!-- Aperçu -->
+      <div class="form-section preview-section" *ngIf="typeServiceForm.get('nom')?.value">
+        <h3 class="section-title">Aperçu</h3>
+        
+        <div class="service-preview">
+          <div class="preview-card">
+            <div class="preview-header">
+              <div class="preview-color" [style.background-color]="typeServiceForm.get('couleur')?.value"></div>
+              <div class="preview-info">
+                <h4>{{ typeServiceForm.get('nom')?.value }}</h4>
+                <p *ngIf="typeServiceForm.get('description')?.value">{{ typeServiceForm.get('description')?.value }}</p>
+              </div>
+              <div class="preview-status" [class.active]="typeServiceForm.get('actif')?.value">
+                {{ typeServiceForm.get('actif')?.value ? 'Actif' : 'Inactif' }}
+              </div>
+            </div>
+            <div class="preview-details">
+              <div class="preview-detail">
+                <span class="detail-icon">💰</span>
+                <span>{{ formatPrice(typeServiceForm.get('prix')?.value) }}</span>
+              </div>
+              <div class="preview-detail">
+                <span class="detail-icon">⏱️</span>
+                <span>{{ formatDuration(typeServiceForm.get('duree')?.value) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="form-actions">
+        <ion-button 
+          type="button" 
+          fill="outline" 
+          (click)="cancel()" 
+          class="zen-button cancel-btn"
+          [disabled]="isSubmitting">
+          Annuler
+        </ion-button>
+        
+        <ion-button 
+          type="submit" 
+          class="zen-button submit-btn"
+          [disabled]="!typeServiceForm.valid || isSubmitting">
+          <ion-spinner name="crescent" *ngIf="isSubmitting"></ion-spinner>
+          <span *ngIf="!isSubmitting">
+            {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+          </span>
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

@@ -1,0 +1,55 @@
+<ion-header [translucent]="true" class="zen-header">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" class="back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="zen-title">
+      Paramètres
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="settings-container">
+    <div class="settings-header">
+      <h2>Configuration</h2>
+      <p>Gérez les paramètres de votre application Me Time</p>
+    </div>
+
+    <div class="settings-grid">
+      <div 
+        *ngFor="let item of settingItems" 
+        class="setting-card"
+        (click)="navigateToSetting(item)">
+        
+        <div class="card-header">
+          <div class="icon-container" [style.background-color]="item.color">
+            <span class="setting-icon">{{ item.icon }}</span>
+          </div>
+          
+          <div class="card-info">
+            <h3 class="setting-title">{{ item.title }}</h3>
+            <p class="setting-description">{{ item.description }}</p>
+          </div>
+
+          <div class="arrow-indicator">
+            <span style="color: #e8b4b8 !important; font-size: 18px !important;">→</span>
+          </div>
+        </div>
+
+        <div class="card-footer" *ngIf="item.id === 'types-service'">
+          <div class="quick-stats">
+            <span class="stat-badge">Disponible</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-info">
+      <div class="info-card">
+        <h4>💡 Conseil</h4>
+        <p>Commencez par configurer vos types de service pour personnaliser votre offre.</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

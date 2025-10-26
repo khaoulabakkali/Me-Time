@@ -1,0 +1,11 @@
+Ce dossier tabs n'est plus utilisé et peut être supprimé manuellement.
+
+Fichiers obsolètes :
+- tabs.page.ts (vidé)
+- tabs.page.html (vidé)
+- tabs.page.scss (vide)
+- tabs.routes.ts (vidé)
+- tabs.page.spec.ts (test obsolète)
+
+Ces fichiers ne sont plus référencés dans l'application Me Time.
+Le système de tabs a été remplacé par une navigation directe.
