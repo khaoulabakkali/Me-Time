@@ -1,14 +1,15 @@
 <ion-header [translucent]="true" class="zen-header">
   <ion-toolbar class="zen-toolbar">
     <ion-buttons slot="start">
-      <ion-menu-button class="menu-button" color="primary" menu="main-menu"></ion-menu-button>
+      <ion-button fill="clear" class="back-button" (click)="goBack()" style="color: #e8b4b8 !important;">
+        <ion-icon name="chevron-back" slot="start" style="color: #e8b4b8 !important; font-size: 20px !important;"></ion-icon>
+        Retour
+      </ion-button>
     </ion-buttons>
-    <ion-title class="zen-title">
-      Gestion Personnel
-    </ion-title>
+    <ion-title class="zen-title">Personnel</ion-title>
     <ion-buttons slot="end">
       <ion-button fill="clear" (click)="addPersonnel()" class="add-button">
-        <span style="color: #5d4e75 !important; font-size: 26px !important; font-weight: bold; display: block !important;">+</span>
+        <ion-icon name="add" slot="icon-only"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -17,10 +18,11 @@
 <ion-content [fullscreen]="true">
   <!-- Barre de recherche -->
   <div class="search-container">
-    <ion-searchbar
+    <ion-searchbar 
       [(ngModel)]="searchTerm"
       (ionInput)="onSearchChange()"
-      placeholder="Rechercher par nom, prénom, téléphone ou CNE..."
+      placeholder="Rechercher un personnel..."
+      debounce="300"
       class="zen-searchbar">
     </ion-searchbar>
   </div>
@@ -32,142 +34,73 @@
 
   <!-- Loading -->
   <div *ngIf="isLoading" class="loading-container">
-    <ion-spinner name="crescent" color="primary"></ion-spinner>
-    <p>Chargement...</p>
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Chargement du personnel...</p>
   </div>
 
-  <!-- Liste des personnels -->
-  <div class="personnel-list" *ngIf="!isLoading">
-    <!-- Message si aucun personnel -->
-    <div *ngIf="filteredPersonnels.length === 0" class="empty-state">
-      <ion-icon name="people-outline" class="empty-icon"></ion-icon>
-      <h3>Aucun personnel trouvé</h3>
-      <p *ngIf="searchTerm">Aucun résultat pour "{{ searchTerm }}"</p>
-      <p *ngIf="!searchTerm">Commencez par ajouter votre premier personnel</p>
-      <ion-button (click)="addPersonnel()" class="zen-button" *ngIf="!searchTerm">
-        <span slot="start" style="color: white !important; font-size: 20px !important; font-weight: bold; display: inline-block !important; margin-right: 8px;">+</span>
-        Ajouter un personnel
-      </ion-button>
-    </div>
-
-    <!-- Liste moderne des personnels -->
-    <div class="personnel-grid" *ngIf="filteredPersonnels.length > 0">
-      <div 
-        *ngFor="let personnel of filteredPersonnels" 
-        class="personnel-item"
-        (click)="viewPersonnel(personnel)">
+  <!-- Liste du personnel -->
+  <ion-list *ngIf="!isLoading">
+    <ion-item-sliding *ngFor="let personnel of filteredPersonnels; trackBy: trackByPersonnelId">
+      <ion-item button (click)="viewPersonnel(personnel)">
+        <ion-avatar slot="start">
+          <div class="avatar-placeholder">
+            {{ getPersonnelInitials(personnel) }}
+          </div>
+        </ion-avatar>
         
-        <!-- Header avec avatar et info principale -->
-        <div class="item-header">
-          <div class="avatar-container">
-            <img 
-              *ngIf="personnel.image" 
-              [src]="personnel.image" 
-              [alt]="personnel.prenom + ' ' + personnel.nom"
-              class="avatar-image">
-            <div 
-              *ngIf="!personnel.image" 
-              class="avatar-initials">
-              {{ personnel.prenom.charAt(0) }}{{ personnel.nom.charAt(0) }}
-            </div>
-            <div class="status-indicator"></div>
-          </div>
-          
-          <div class="main-info">
-            <h3 class="full-name">{{ personnel.prenom }} {{ personnel.nom }}</h3>
-            <p class="cne-badge">{{ personnel.cne }}</p>
-          </div>
+        <ion-label>
+          <h2>{{ personnel.prenom || '' }} {{ personnel.nom || '' }}</h2>
+          <p>{{ personnel.cne || 'N/A' }} • {{ personnel.telephone || 'N/A' }}</p>
+          <p class="personnel-info">{{ personnel.salaire ? formatSalaire(personnel.salaire) : 'N/A' }}</p>
+        </ion-label>
+        
+        <ion-note slot="end" color="medium">
+          {{ personnel.dateCreation ? formatDate(personnel.dateCreation) : '' }}
+        </ion-note>
+        
+        <ion-button 
+          fill="clear" 
+          slot="end" 
+          class="action-btn"
+          (click)="showPersonnelActions(personnel); $event.stopPropagation()">
+          <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-item>
 
-          <div class="quick-actions">
-            <ion-button 
-              fill="clear" 
-              size="small" 
-              class="action-btn edit-btn"
-              (click)="editPersonnel(personnel); $event.stopPropagation()">
-              <span style="color: #e8b4b8 !important; font-size: 18px !important; display: block !important;">✏️</span>
-            </ion-button>
-            <ion-button 
-              fill="clear" 
-              size="small" 
-              class="action-btn delete-btn"
-              (click)="deletePersonnel(personnel); $event.stopPropagation()">
-              <span style="color: #ff6b6b !important; font-size: 18px !important; display: block !important;">🗑️</span>
-            </ion-button>
-          </div>
-        </div>
+      <!-- Options de glissement -->
+      <ion-item-options side="start">
+        <ion-item-option color="primary" (click)="callPersonnel(personnel)">
+          <ion-icon name="call" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
 
-        <!-- Informations détaillées -->
-        <div class="item-details">
-          <div class="info-grid">
-            <div class="info-item">
-              <span class="info-icon" style="color: #e8b4b8 !important; font-size: 18px !important; display: block !important;">📞</span>
-              <div class="info-content">
-                <span class="info-label">Téléphone</span>
-                <span class="info-value">{{ personnel.telephone }}</span>
-              </div>
-            </div>
-            
-            <div class="info-item">
-              <span class="info-icon" style="color: #e8b4b8 !important; font-size: 18px !important; display: block !important;">💰</span>
-              <div class="info-content">
-                <span class="info-label">Salaire</span>
-                <span class="info-value salary">{{ formatSalaire(personnel.salaire) }}</span>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Services assignés -->
-          <div class="services-section" *ngIf="personnel.servicesDetails && personnel.servicesDetails.length > 0">
-            <div class="services-header">
-              <span class="services-label">Services :</span>
-              <span class="services-count">{{ personnel.servicesDetails.length }}</span>
-            </div>
-            <div class="services-tags">
-              <div 
-                *ngFor="let service of personnel.servicesDetails" 
-                class="service-tag"
-                [style.background-color]="service.couleur + '20'"
-                [style.border-color]="service.couleur">
-                <div 
-                  class="service-color-dot" 
-                  [style.background-color]="service.couleur">
-                </div>
-                <span class="service-name">{{ service.nom }}</span>
-                <span 
-                  *ngIf="service.niveau" 
-                  class="service-level"
-                  [class]="'level-' + service.niveau">
-                  {{ service.niveau === 'debutant' ? '⭐' : service.niveau === 'intermediaire' ? '⭐⭐' : '⭐⭐⭐' }}
-                </span>
-              </div>
-            </div>
-          </div>
+      <ion-item-options side="end">
+        <ion-item-option color="warning" (click)="editPersonnel(personnel)">
+          <ion-icon name="create" slot="icon-only"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="confirmDelete(personnel.id)">
+          <ion-icon name="trash" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
 
-          <div class="no-services" *ngIf="!personnel.servicesDetails || personnel.servicesDetails.length === 0">
-            <span class="no-services-text">Aucun service assigné</span>
-            <span class="no-services-action" (click)="editPersonnel(personnel); $event.stopPropagation()">Assigner →</span>
-          </div>
-
-          <div class="meta-info" *ngIf="personnel.dateCreation">
-            <span class="meta-icon" style="color: #8b7d93 !important; font-size: 12px !important; display: inline-block !important;">🕐</span>
-            <span class="meta-text">
-              Ajouté le {{ personnel.dateCreation | date:'dd/MM/yyyy à HH:mm' }}
-            </span>
-          </div>
-        </div>
-
-        <!-- Indicateur de clic -->
-        <div class="click-indicator">
-          <span style="color: #e8b4b8 !important; font-size: 16px !important; display: block !important;">→</span>
-        </div>
-      </div>
-    </div>
+  <!-- Message si aucun personnel -->
+  <div *ngIf="!isLoading && filteredPersonnels.length === 0" class="empty-state">
+    <ion-icon name="people-outline" class="empty-icon"></ion-icon>
+    <h3>Aucun personnel trouvé</h3>
+    <p *ngIf="searchTerm">Aucun personnel ne correspond à votre recherche.</p>
+    <p *ngIf="!searchTerm">Commencez par ajouter votre premier personnel.</p>
+    <ion-button *ngIf="!searchTerm" (click)="addPersonnel()" class="zen-button">
+      <ion-icon name="add" slot="start"></ion-icon>
+      Ajouter un personnel
+    </ion-button>
   </div>
 
-  <!-- Bouton flottant pour ajouter -->
+  <!-- Bouton flottant d'ajout -->
   <ion-fab vertical="bottom" horizontal="end" slot="fixed">
     <ion-fab-button (click)="addPersonnel()" class="zen-fab">
-      <span style="color: white !important; font-size: 32px !important; font-weight: bold; display: block !important; line-height: 1;">+</span>
+      <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>
 </ion-content>

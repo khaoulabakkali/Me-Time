@@ -10,7 +10,7 @@ import { TypeServiceService } from '../services/type-service.service';
 
 @Component({
   selector: 'app-personnel-form',
-  templateUrl: './personnel-form.page.html',
+  templateUrl: './personnel-form-simple.page.html',
   styleUrls: ['./personnel-form.page.scss'],
   standalone: true,
   imports: [IonicModule, CommonModule, ReactiveFormsModule]
@@ -20,6 +20,7 @@ export class PersonnelFormPage implements OnInit {
   
   personnelForm: FormGroup;
   isEditMode: boolean = false;
+  isViewMode: boolean = false;
   personnelId: string | null = null;
   selectedImage: string | null = null;
   isSubmitting: boolean = false;
@@ -44,12 +45,20 @@ export class PersonnelFormPage implements OnInit {
 
   ngOnInit() {
     this.personnelId = this.route.snapshot.paramMap.get('id');
-    this.isEditMode = !!this.personnelId;
+    const currentUrl = this.router.url;
+    
+    this.isViewMode = currentUrl.includes('/view/');
+    this.isEditMode = currentUrl.includes('/edit/') || (!!this.personnelId && !this.isViewMode);
 
     this.loadAvailableServices();
 
-    if (this.isEditMode && this.personnelId) {
+    if ((this.isEditMode || this.isViewMode) && this.personnelId) {
       this.loadPersonnel(this.personnelId);
+    }
+
+    // Désactiver le formulaire en mode visualisation
+    if (this.isViewMode) {
+      this.personnelForm.disable();
     }
   }
 
@@ -568,5 +577,11 @@ export class PersonnelFormPage implements OnInit {
       if (control.errors['min']) return 'Le salaire doit être supérieur à 0';
     }
     return null;
+  }
+
+  editPersonnel() {
+    if (this.personnelId) {
+      this.router.navigate(['/personnel/edit', this.personnelId]);
+    }
   }
 }

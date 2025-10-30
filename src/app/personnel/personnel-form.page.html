@@ -4,7 +4,7 @@
       <ion-back-button defaultHref="/personnel" class="back-button"></ion-back-button>
     </ion-buttons>
     <ion-title class="zen-title">
-      {{ isEditMode ? 'Modifier Personnel' : 'Nouveau Personnel' }}
+      {{ isViewMode ? 'Détails Personnel' : (isEditMode ? 'Modifier Personnel' : 'Nouveau Personnel') }}
     </ion-title>
     <ion-buttons slot="end">
       <ion-button fill="clear" (click)="cancel()" class="cancel-button">
@@ -18,8 +18,65 @@
   <div class="form-container">
     <form [formGroup]="personnelForm" (ngSubmit)="onSubmit()" class="personnel-form">
       
-      <!-- Section Image -->
+      <!-- Informations personnelles -->
       <div class="form-section">
+        <h3>Informations personnelles</h3>
+        
+        <ion-item>
+          <ion-label position="stacked">Prénom *</ion-label>
+          <ion-input formControlName="prenom" placeholder="Entrez le prénom"></ion-input>
+        </ion-item>
+        
+        <ion-item>
+          <ion-label position="stacked">Nom *</ion-label>
+          <ion-input formControlName="nom" placeholder="Entrez le nom"></ion-input>
+        </ion-item>
+        
+        <ion-item>
+          <ion-label position="stacked">Téléphone *</ion-label>
+          <ion-input formControlName="telephone" placeholder="Entrez le téléphone"></ion-input>
+        </ion-item>
+        
+        <ion-item>
+          <ion-label position="stacked">CNE *</ion-label>
+          <ion-input formControlName="cne" placeholder="Entrez le CNE"></ion-input>
+        </ion-item>
+        
+        <ion-item>
+          <ion-label position="stacked">Salaire *</ion-label>
+          <ion-input formControlName="salaire" type="number" placeholder="Entrez le salaire"></ion-input>
+        </ion-item>
+      </div>
+      
+      <!-- Boutons d'action -->
+      <div class="form-actions" *ngIf="!isViewMode">
+        <ion-button fill="outline" class="cancel-btn" (click)="cancel()" [disabled]="isSubmitting">
+          Annuler
+        </ion-button>
+        
+        <ion-button type="submit" class="zen-button submit-btn" [disabled]="!personnelForm.valid || isSubmitting">
+          <ion-spinner name="crescent" *ngIf="isSubmitting"></ion-spinner>
+          <span *ngIf="!isSubmitting">
+            {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+          </span>
+        </ion-button>
+      </div>
+      
+      <!-- Boutons pour le mode visualisation -->
+      <div class="view-actions" *ngIf="isViewMode">
+        <ion-button fill="outline" class="cancel-btn" (click)="cancel()">
+          Retour
+        </ion-button>
+        
+        <ion-button class="zen-button" (click)="editPersonnel()">
+          <ion-icon name="create" slot="start"></ion-icon>
+          Modifier
+        </ion-button>
+      </div>
+      
+    </form>
+  </div>
+</ion-content>
         <h3 class="section-title">Photo de profil</h3>
         
         <div class="image-upload-container">
@@ -336,31 +393,201 @@
         <div class="empty-attachments" *ngIf="piecesJointes.length === 0">
           <div class="empty-icon">📎</div>
           <p>Aucune pièce jointe ajoutée</p>
-          <p class="empty-subtitle">PDF, Word, images...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenu du service -->
+    <div class="service-content">
+      <div class="service-main">
+        <div class="service-badge" [style.background-color]="service.couleur || '#e8b4b8'">
+          <span class="service-initial">{{ service.nom.charAt(0).toUpperCase() }}</span>
+        </div>
+        
+        <div class="service-details">
+          <h4 class="service-title">{{ service.nom }}</h4>
+          <p class="service-subtitle" *ngIf="service.description">{{ service.description }}</p>
+          
+          <div class="service-meta">
+            <div class="meta-item">
+              <span class="meta-icon">💰</span>
+              <span class="meta-value">{{ service.prix }} MAD</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-icon">⏱️</span>
+              <span class="meta-value">{{ service.duree }}min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Indicateur de sélection -->
+      <div class="selection-indicator" *ngIf="isServiceSelected(service.id!)">
+        <span class="indicator-icon">✓</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- État vide -->
+<div class="empty-services" *ngIf="availableServices.length === 0">
+  <div class="empty-icon">🎯</div>
+  <h4>Aucun service disponible</h4>
+  <p>Créez d'abord des types de service dans les paramètres</p>
+  <ion-button 
+    fill="outline" 
+    size="small" 
+    routerLink="/settings/types-service"
+    class="create-service-btn">
+    <span style="margin-right: 6px;">+</span>
+    Créer un service
+  </ion-button>
+</div>
+
+<!-- Résumé des sélections -->
+<div class="selection-summary-card" *ngIf="selectedServices.length > 0">
+  <div class="summary-header">
+    <h4>Services sélectionnés</h4>
+    <span class="summary-count">{{ getSelectedServicesCount() }}</span>
+  </div>
+  
+  <div class="selected-services-compact">
+    <div 
+      *ngFor="let serviceId of selectedServices; let i = index" 
+      class="selected-chip"
+      [style.background-color]="(getServiceById(serviceId)?.couleur || '#e8b4b8') + '20'"
+      [style.border-color]="getServiceById(serviceId)?.couleur || '#e8b4b8'">
+      
+      <span class="chip-dot" [style.background-color]="getServiceById(serviceId)?.couleur || '#e8b4b8'"></span>
+      <span class="chip-text">{{ getServiceById(serviceId)?.nom }}</span>
+      <button 
+        type="button"
+        class="chip-remove" 
+        (click)="toggleService(serviceId, $event)">
+        ×
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Section Pièces jointes -->
+<div class="form-section">
+  <div class="section-header">
+    <h3 class="section-title">Pièces jointes</h3>
+    <ion-button 
+      type="button"
+      fill="outline" 
+      size="small"
+      (click)="triggerAttachmentInput()"
+      class="add-button">
+      <ion-icon name="attach" slot="start"></ion-icon>
+      Ajouter
+    </ion-button>
+  </div>
+
+  <!-- Input file caché -->
+  <input 
+    #fileInput 
+    type="file" 
+    multiple
+    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+    (change)="onPieceJointeSelected($event)"
+    class="hidden-file-input">
+
+  <!-- Liste des pièces jointes -->
+  <div class="pieces-jointes-list" *ngIf="piecesJointes.length > 0">
+    <div 
+      *ngFor="let piece of piecesJointes; let i = index" 
+      class="piece-jointe-item">
+      
+      <div class="piece-jointe-header">
+        <div class="file-info">
+          <ion-icon [name]="getFileIcon(piece.type)" class="file-icon"></ion-icon>
+          <div class="file-details">
+            <span class="file-name">{{ piece.nom }}</span>
+            <span class="file-size">{{ formatFileSize(piece.taille) }}</span>
+          </div>
+        </div>
+        
+        <div class="file-actions">
+          <ion-button 
+            fill="clear" 
+            size="small"
+            (click)="visualiserPieceJointe(piece)"
+            class="action-button view-button"
+            title="Visualiser">
+            <span class="action-icon">👁️</span>
+          </ion-button>
+          
+          <ion-button 
+            fill="clear" 
+            size="small"
+            (click)="telechargerPieceJointe(piece)"
+            class="action-button download-button"
+            title="Télécharger">
+            <span class="action-icon">📥</span>
+          </ion-button>
+          
+          <ion-button 
+            fill="clear" 
+            size="small"
+            (click)="removePieceJointe(i)"
+            class="action-button remove-button"
+            title="Supprimer">
+            <span class="action-icon">🗑️</span>
+          </ion-button>
         </div>
       </div>
 
-      <!-- Boutons d'action -->
-      <div class="form-actions">
-        <ion-button 
-          type="button" 
-          fill="outline" 
-          (click)="cancel()" 
-          class="zen-button cancel-btn"
-          [disabled]="isSubmitting">
-          Annuler
-        </ion-button>
-        
-        <ion-button 
-          type="submit" 
-          class="zen-button submit-btn"
-          [disabled]="!personnelForm.valid || isSubmitting">
-          <ion-spinner name="crescent" *ngIf="isSubmitting"></ion-spinner>
-          <span *ngIf="!isSubmitting">
-            {{ isEditMode ? 'Modifier' : 'Ajouter' }}
-          </span>
-        </ion-button>
-      </div>
-    </form>
+    </div>
   </div>
+
+  <!-- Message si aucune pièce jointe -->
+  <div class="empty-attachments" *ngIf="piecesJointes.length === 0">
+    <div class="empty-icon">📎</div>
+    <p>Aucune pièce jointe ajoutée</p>
+    <p class="empty-subtitle">PDF, Word, images...</p>
+  </div>
+</div>
+
+<!-- Boutons d'action -->
+<div class="form-actions" *ngIf="!isViewMode">
+  <ion-button 
+    fill="outline" 
+    class="cancel-btn"
+    (click)="cancel()"
+    [disabled]="isSubmitting">
+    Annuler
+  </ion-button>
+  
+  <ion-button 
+    type="submit" 
+    class="zen-button submit-btn"
+    [disabled]="!personnelForm.valid || isSubmitting">
+    <ion-spinner name="crescent" *ngIf="isSubmitting"></ion-spinner>
+    <span *ngIf="!isSubmitting">
+      {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+    </span>
+  </ion-button>
+</div>
+      
+<!-- Boutons pour le mode visualisation -->
+<div class="view-actions" *ngIf="isViewMode">
+  <ion-button 
+    fill="outline" 
+    class="cancel-btn"
+    (click)="cancel()">
+    Retour
+  </ion-button>
+  
+  <ion-button 
+    class="zen-button"
+    (click)="editPersonnel()">
+    <ion-icon name="create" slot="start"></ion-icon>
+    Modifier
+  </ion-button>
+</div>
+</form>
+</div>
 </ion-content>

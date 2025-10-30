@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule, MenuController } from '@ionic/angular';
 import { Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MenuService } from './services/menu.service';
@@ -22,7 +22,8 @@ export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private menuService: MenuService,
     private router: Router,
-    private societeService: SocieteService
+    private societeService: SocieteService,
+    private menuController: MenuController
   ) {}
 
   ngOnInit() {
@@ -70,30 +71,57 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Méthodes de navigation du menu
-  async navigateToDashboard() {
-    await this.menuService.closeMenu();
-    this.router.navigate(['/dashboard']);
+  // Méthode unifiée pour forcer la fermeture du menu et naviguer
+  async forceCloseAndNavigate(route: string) {
+    try {
+      // Navigation immédiate pour éviter l'affichage du dashboard
+      this.router.navigate([route]);
+      
+      // Fermeture du menu après navigation
+      setTimeout(async () => {
+        // Méthode 1: Fermeture via MenuController
+        await this.menuController.close('main-menu');
+        
+        // Méthode 2: Fermeture via le service
+        await this.menuService.closeMenu();
+        
+        // Méthode 3: Fermeture forcée avec DOM
+        const menuElement = document.querySelector('ion-menu[menuId="main-menu"]') as any;
+        if (menuElement && menuElement.close) {
+          await menuElement.close();
+        }
+      }, 50);
+      
+    } catch (error) {
+      console.error('Erreur lors de la fermeture du menu:', error);
+      // Navigation de secours
+      this.router.navigate([route]);
+    }
   }
 
-  async navigateToServices() {
-    await this.menuService.closeMenu();
-    this.router.navigate(['/settings/types-service']);
+  // Méthodes de navigation du menu (conservées pour compatibilité)
+  navigateToDashboard() {
+    this.forceCloseAndNavigate('/dashboard');
   }
 
-  async navigateToPersonnel() {
-    await this.menuService.closeMenu();
-    this.router.navigate(['/personnel']);
+  navigateToServices() {
+    this.forceCloseAndNavigate('/settings/types-service');
   }
 
-  async navigateToContact() {
-    await this.menuService.closeMenu();
-    this.router.navigate(['/contact']);
+  navigateToPersonnel() {
+    this.forceCloseAndNavigate('/personnel');
   }
 
-  async navigateToSettings() {
-    await this.menuService.closeMenu();
-    this.router.navigate(['/settings']);
+  navigateToClients() {
+    this.forceCloseAndNavigate('/clients');
+  }
+
+  navigateToContact() {
+    this.forceCloseAndNavigate('/contact');
+  }
+
+  navigateToSettings() {
+    this.forceCloseAndNavigate('/settings');
   }
 
   async logout() {

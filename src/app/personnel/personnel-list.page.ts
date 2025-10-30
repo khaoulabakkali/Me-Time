@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonicModule, AlertController, ToastController } from '@ionic/angular';
+import { IonicModule, AlertController, ToastController, ActionSheetController } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -27,7 +27,8 @@ export class PersonnelListPage implements OnInit, OnDestroy {
     private personnelTypeServiceService: PersonnelTypeServiceService,
     private router: Router,
     private alertController: AlertController,
-    private toastController: ToastController
+    private toastController: ToastController,
+    private actionSheetController: ActionSheetController
   ) {}
 
   ngOnInit() {
@@ -67,8 +68,34 @@ export class PersonnelListPage implements OnInit, OnDestroy {
     this.router.navigate(['/personnel/add']);
   }
 
-  editPersonnel(personnel: Personnel) {
+  editPersonnel(personnel: PersonnelWithServices) {
     this.router.navigate(['/personnel/edit', personnel.id]);
+  }
+
+  async viewPersonnel(personnel: PersonnelWithServices) {
+    // Temporairement, affichons une alerte avec les détails
+    const alert = await this.alertController.create({
+      header: `${personnel.prenom} ${personnel.nom}`,
+      message: `
+        <strong>CNE:</strong> ${personnel.cne}<br>
+        <strong>Téléphone:</strong> ${personnel.telephone}<br>
+        <strong>Salaire:</strong> ${this.formatSalaire(personnel.salaire)}<br>
+        <strong>Services:</strong> ${personnel.servicesDetails?.length || 0}
+      `,
+      buttons: [
+        {
+          text: 'Modifier',
+          handler: () => {
+            this.editPersonnel(personnel);
+          }
+        },
+        {
+          text: 'Fermer',
+          role: 'cancel'
+        }
+      ]
+    });
+    await alert.present();
   }
 
   async deletePersonnel(personnel: Personnel) {
@@ -84,7 +111,7 @@ export class PersonnelListPage implements OnInit, OnDestroy {
           text: 'Supprimer',
           role: 'destructive',
           handler: () => {
-            this.confirmDelete(personnel.id!);
+            this.confirmDelete(personnel.id);
           }
         }
       ]
@@ -93,7 +120,11 @@ export class PersonnelListPage implements OnInit, OnDestroy {
     await alert.present();
   }
 
-  private confirmDelete(id: string) {
+  confirmDelete(id: string | undefined) {
+    if (!id) {
+      this.showToast('Erreur: ID personnel manquant', 'danger');
+      return;
+    }
     this.isLoading = true;
     const sub = this.personnelService.deletePersonnel(id).subscribe({
       next: () => {
@@ -107,10 +138,6 @@ export class PersonnelListPage implements OnInit, OnDestroy {
       }
     });
     this.subscription.add(sub);
-  }
-
-  viewPersonnel(personnel: Personnel) {
-    this.router.navigate(['/personnel/view', personnel.id]);
   }
 
   formatSalaire(salaire: number): string {
@@ -136,4 +163,76 @@ export class PersonnelListPage implements OnInit, OnDestroy {
       event.target.complete();
     }, 1000);
   }
+
+  goBack() {
+    this.router.navigate(['/dashboard']);
+  }
+
+  // Méthodes pour harmoniser avec la liste des clients
+  getPersonnelInitials(personnel: any): string {
+    if (!personnel) return '??';
+    const prenom = personnel.prenom || '';
+    const nom = personnel.nom || '';
+    return (prenom.charAt(0) || '?') + (nom.charAt(0) || '?');
+  }
+
+  trackByPersonnelId(index: number, personnel: any): string {
+    return personnel.id || index.toString();
+  }
+
+  formatDate(date: any): string {
+    if (!date) return '';
+    const d = new Date(date);
+    return d.toLocaleDateString('fr-FR');
+  }
+
+  async showPersonnelActions(personnel: PersonnelWithServices) {
+    const actionSheet = await this.actionSheetController.create({
+      header: `${personnel.prenom} ${personnel.nom}`,
+      buttons: [
+        {
+          text: 'Voir les détails',
+          icon: 'eye-outline',
+          handler: () => {
+            this.viewPersonnel(personnel);
+          }
+        },
+        {
+          text: 'Modifier',
+          icon: 'create-outline',
+          handler: () => {
+            this.editPersonnel(personnel);
+          }
+        },
+        {
+          text: 'Appeler',
+          icon: 'call-outline',
+          handler: () => {
+            this.callPersonnel(personnel);
+          }
+        },
+        {
+          text: 'Supprimer',
+          icon: 'trash-outline',
+          role: 'destructive',
+          handler: () => {
+            this.deletePersonnel(personnel);
+          }
+        },
+        {
+          text: 'Annuler',
+          icon: 'close-outline',
+          role: 'cancel'
+        }
+      ]
+    });
+    await actionSheet.present();
+  }
+
+  async callPersonnel(personnel: any) {
+    if (personnel.telephone) {
+      window.open(`tel:${personnel.telephone}`, '_system');
+    }
+  }
+
 }

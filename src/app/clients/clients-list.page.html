@@ -1,0 +1,107 @@
+<ion-header [translucent]="true" class="zen-header">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-button fill="clear" class="back-button" (click)="goBack()" style="color: #e8b4b8 !important;">
+        <ion-icon name="chevron-back" slot="start" style="color: #e8b4b8 !important; font-size: 20px !important;"></ion-icon>
+        Retour
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="zen-title">Clients</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="addClient()" fill="clear" class="add-button">
+        <ion-icon name="add" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- Barre de recherche -->
+  <div class="search-container">
+    <ion-searchbar 
+      [(ngModel)]="searchTerm"
+      (ionInput)="onSearchChange($event)"
+      placeholder="Rechercher un client..."
+      debounce="300"
+      class="zen-searchbar">
+    </ion-searchbar>
+  </div>
+
+  <!-- Rafraîchissement -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Chargement des clients...</p>
+  </div>
+
+  <!-- Liste des clients -->
+  <ion-list *ngIf="!isLoading">
+    <ion-item-sliding *ngFor="let client of filteredClients; trackBy: trackByClientId">
+      <ion-item button (click)="viewClient(client)">
+        <ion-avatar slot="start">
+          <div class="avatar-placeholder">
+            {{ getClientInitials(client) }}
+          </div>
+        </ion-avatar>
+        
+        <ion-label>
+          <h2>{{ client.prenom }} {{ client.nom }}</h2>
+          <p>{{ client.numero }} • {{ client.telephone }}</p>
+          <p class="client-info">{{ client.identite }}</p>
+        </ion-label>
+        
+        <ion-note slot="end" color="medium">
+          {{ formatDate(client.dateCreation) }}
+        </ion-note>
+        
+        <ion-button 
+          fill="clear" 
+          slot="end" 
+          class="action-btn"
+          (click)="showClientActions(client); $event.stopPropagation()">
+          <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <!-- Options de glissement -->
+      <ion-item-options side="start">
+        <ion-item-option color="primary" (click)="callClient(client)">
+          <ion-icon name="call" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+      <ion-item-options side="end">
+        <ion-item-option color="warning" (click)="editClient(client)">
+          <ion-icon name="create" slot="icon-only"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="confirmDelete(client)">
+          <ion-icon name="trash" slot="icon-only"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- Message si aucun client -->
+  <div *ngIf="!isLoading && filteredClients.length === 0" class="empty-state">
+    <ion-icon name="people-outline" class="empty-icon"></ion-icon>
+    <h3>Aucun client trouvé</h3>
+    <p *ngIf="searchTerm">Aucun client ne correspond à votre recherche.</p>
+    <p *ngIf="!searchTerm">Commencez par ajouter votre premier client.</p>
+    <ion-button *ngIf="!searchTerm" (click)="addClient()" class="zen-button">
+      <ion-icon name="add" slot="start"></ion-icon>
+      Ajouter un client
+    </ion-button>
+  </div>
+
+  <!-- Bouton flottant d'ajout -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="addClient()" class="zen-fab">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

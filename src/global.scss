@@ -177,13 +177,14 @@ ion-fab-button.zen-fab ion-icon {
 }
 
 ion-button.add-button ion-icon {
-  color: #5d4e75 !important;
-  font-size: 26px !important;
+  color: var(--mk-rose-gold) !important;
+  font-size: 24px !important;
   display: block !important;
+  font-weight: bold !important;
 }
 
 ion-button.add-button:hover ion-icon {
-  color: #e8b4b8 !important;
+  color: var(--mk-powder-pink) !important;
 }
 
 // Fix pour les icônes d'action dans les cartes personnel
@@ -197,6 +198,56 @@ ion-button.delete-btn ion-icon {
   color: #ff6b6b !important;
   font-size: 20px !important;
   display: block !important;
+}
+
+// Fix pour les icônes d'action dans les clients
+ion-button.action-btn ion-icon {
+  color: var(--mk-text-secondary) !important;
+  font-size: 18px !important;
+  display: block !important;
+}
+
+ion-button.action-btn:hover ion-icon {
+  color: var(--mk-rose-gold) !important;
+}
+
+// Fix pour les boutons de retour
+ion-back-button.back-button {
+  --color: var(--mk-rose-gold);
+  --icon-font-size: 24px;
+  
+  ion-icon {
+    color: var(--mk-rose-gold) !important;
+    font-size: 24px !important;
+    display: block !important;
+  }
+}
+
+ion-button.back-button {
+  --color: var(--mk-rose-gold);
+  --border-radius: 12px;
+  --padding-start: 8px;
+  --padding-end: 12px;
+  --min-height: 44px;
+  color: var(--mk-rose-gold) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  
+  ion-icon {
+    color: var(--mk-rose-gold) !important;
+    font-size: 20px !important;
+    display: inline-block !important;
+    margin-right: 4px !important;
+  }
+  
+  &:hover {
+    --background: rgba(232, 180, 184, 0.15);
+    color: var(--mk-powder-pink) !important;
+    
+    ion-icon {
+      color: var(--mk-powder-pink) !important;
+    }
+  }
 }
 
 ion-button.edit-btn:hover ion-icon {

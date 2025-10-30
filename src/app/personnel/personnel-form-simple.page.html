@@ -1,0 +1,124 @@
+<ion-header [translucent]="true" class="zen-header">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/personnel" class="back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="zen-title">
+      {{ isViewMode ? 'Détails Personnel' : (isEditMode ? 'Modifier Personnel' : 'Nouveau Personnel') }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="cancel()" class="cancel-button">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="form-container">
+    <form [formGroup]="personnelForm" (ngSubmit)="onSubmit()" class="personnel-form">
+      
+      <!-- Informations personnelles -->
+      <div class="form-section">
+        <h3>Informations personnelles</h3>
+        
+        <ion-item>
+          <ion-label position="stacked">Prénom *</ion-label>
+          <ion-input formControlName="prenom" placeholder="Entrez le prénom"></ion-input>
+        </ion-item>
+        
+        <ion-item>
+          <ion-label position="stacked">Nom *</ion-label>
+          <ion-input formControlName="nom" placeholder="Entrez le nom"></ion-input>
+        </ion-item>
+        
+        <ion-item>
+          <ion-label position="stacked">Téléphone *</ion-label>
+          <ion-input formControlName="telephone" placeholder="Entrez le téléphone"></ion-input>
+        </ion-item>
+        
+        <ion-item>
+          <ion-label position="stacked">CNE *</ion-label>
+          <ion-input formControlName="cne" placeholder="Entrez le CNE"></ion-input>
+        </ion-item>
+        
+        <ion-item>
+          <ion-label position="stacked">Salaire *</ion-label>
+          <ion-input formControlName="salaire" type="number" placeholder="Entrez le salaire"></ion-input>
+        </ion-item>
+      </div>
+      
+      <!-- Section Services -->
+      <div class="form-section">
+        <h3>Services proposés</h3>
+        
+        <div class="services-container" *ngIf="availableServices.length > 0">
+          <div class="services-actions">
+            <ion-button fill="outline" size="small" (click)="selectAllServices()">
+              Tout sélectionner
+            </ion-button>
+            <ion-button fill="outline" size="small" (click)="clearAllServices()">
+              Tout désélectionner
+            </ion-button>
+          </div>
+          
+          <div class="services-list">
+            <div *ngFor="let service of availableServices; trackBy: trackByServiceId" class="service-item">
+              <ion-checkbox 
+                [checked]="isServiceSelected(service.id!)"
+                (ionChange)="onCheckboxChange(service.id!, $event)">
+              </ion-checkbox>
+              
+              <div class="service-info">
+                <h4>{{ service.nom }}</h4>
+                <p *ngIf="service.description">{{ service.description }}</p>
+                <div class="service-details">
+                  <span class="service-price">{{ service.prix }} MAD</span>
+                  <span class="service-duration">{{ service.duree }}min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="services-summary" *ngIf="selectedServices.length > 0">
+            <p><strong>{{ selectedServices.length }}</strong> service(s) sélectionné(s)</p>
+          </div>
+        </div>
+        
+        <div class="no-services" *ngIf="availableServices.length === 0">
+          <p>Aucun service disponible</p>
+          <ion-button fill="outline" routerLink="/settings/types-service">
+            Créer des services
+          </ion-button>
+        </div>
+      </div>
+      
+      <!-- Boutons d'action -->
+      <div class="form-actions" *ngIf="!isViewMode">
+        <ion-button fill="outline" class="cancel-btn" (click)="cancel()" [disabled]="isSubmitting">
+          Annuler
+        </ion-button>
+        
+        <ion-button type="submit" class="zen-button submit-btn" [disabled]="!personnelForm.valid || isSubmitting">
+          <ion-spinner name="crescent" *ngIf="isSubmitting"></ion-spinner>
+          <span *ngIf="!isSubmitting">
+            {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+          </span>
+        </ion-button>
+      </div>
+      
+      <!-- Boutons pour le mode visualisation -->
+      <div class="view-actions" *ngIf="isViewMode">
+        <ion-button fill="outline" class="cancel-btn" (click)="cancel()">
+          Retour
+        </ion-button>
+        
+        <ion-button class="zen-button" (click)="editPersonnel()">
+          <ion-icon name="create" slot="start"></ion-icon>
+          Modifier
+        </ion-button>
+      </div>
+      
+    </form>
+  </div>
+</ion-content>

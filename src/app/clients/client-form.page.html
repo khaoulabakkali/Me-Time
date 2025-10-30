@@ -1,0 +1,178 @@
+<ion-header [translucent]="true" class="zen-header">
+  <ion-toolbar class="zen-toolbar">
+    <ion-buttons slot="start">
+      <ion-button fill="clear" class="back-button" (click)="goBack()">
+        <ion-icon name="chevron-back" slot="start"></ion-icon>
+        Retour
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="zen-title">{{ pageTitle }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button 
+        (click)="onSubmit()" 
+        [disabled]="isSubmitting || clientForm.invalid"
+        fill="clear"
+        class="add-button">
+        <ion-icon name="checkmark" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+    <ion-list>
+      <!-- Informations personnelles -->
+      <ion-list-header>
+        <ion-label>Informations personnelles</ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <ion-label position="stacked">Nom *</ion-label>
+        <ion-input 
+          formControlName="nom"
+          placeholder="Entrez le nom"
+          [class.ion-invalid]="isFieldInvalid('nom')"
+          [class.ion-touched]="clientForm.get('nom')?.touched">
+        </ion-input>
+        <ion-note slot="error" *ngIf="isFieldInvalid('nom')">
+          {{ getFieldError('nom') }}
+        </ion-note>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Prénom *</ion-label>
+        <ion-input 
+          formControlName="prenom"
+          placeholder="Entrez le prénom"
+          [class.ion-invalid]="isFieldInvalid('prenom')"
+          [class.ion-touched]="clientForm.get('prenom')?.touched">
+        </ion-input>
+        <ion-note slot="error" *ngIf="isFieldInvalid('prenom')">
+          {{ getFieldError('prenom') }}
+        </ion-note>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Date de naissance</ion-label>
+        <ion-input 
+          type="date"
+          formControlName="dateNaissance">
+        </ion-input>
+      </ion-item>
+
+      <!-- Informations de contact -->
+      <ion-list-header>
+        <ion-label>Contact</ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <ion-label position="stacked">Téléphone *</ion-label>
+        <ion-input 
+          formControlName="telephone"
+          placeholder="0612345678"
+          type="tel"
+          [class.ion-invalid]="isFieldInvalid('telephone')"
+          [class.ion-touched]="clientForm.get('telephone')?.touched">
+        </ion-input>
+        <ion-note slot="error" *ngIf="isFieldInvalid('telephone')">
+          {{ getFieldError('telephone') }}
+        </ion-note>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input 
+          formControlName="email"
+          placeholder="email@exemple.com"
+          type="email"
+          [class.ion-invalid]="isFieldInvalid('email')"
+          [class.ion-touched]="clientForm.get('email')?.touched">
+        </ion-input>
+        <ion-note slot="error" *ngIf="isFieldInvalid('email')">
+          {{ getFieldError('email') }}
+        </ion-note>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Adresse</ion-label>
+        <ion-textarea 
+          formControlName="adresse"
+          placeholder="Adresse complète"
+          rows="2">
+        </ion-textarea>
+      </ion-item>
+
+      <!-- Informations administratives -->
+      <ion-list-header>
+        <ion-label>Informations administratives</ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <ion-label position="stacked">Numéro client *</ion-label>
+        <ion-input 
+          formControlName="numero"
+          placeholder="CL001"
+          [readonly]="isEditMode"
+          [class.ion-invalid]="isFieldInvalid('numero')"
+          [class.ion-touched]="clientForm.get('numero')?.touched">
+        </ion-input>
+        <ion-note slot="error" *ngIf="isFieldInvalid('numero')">
+          {{ getFieldError('numero') }}
+        </ion-note>
+        <ion-note slot="helper" *ngIf="!isEditMode">
+          Numéro généré automatiquement
+        </ion-note>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Numéro d'identité *</ion-label>
+        <ion-input 
+          formControlName="identite"
+          placeholder="BE123456"
+          [class.ion-invalid]="isFieldInvalid('identite')"
+          [class.ion-touched]="clientForm.get('identite')?.touched">
+        </ion-input>
+        <ion-note slot="error" *ngIf="isFieldInvalid('identite')">
+          {{ getFieldError('identite') }}
+        </ion-note>
+      </ion-item>
+
+      <!-- Notes -->
+      <ion-list-header>
+        <ion-label>Notes</ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <ion-label position="stacked">Notes personnelles</ion-label>
+        <ion-textarea 
+          formControlName="notes"
+          placeholder="Préférences, allergies, remarques..."
+          rows="3">
+        </ion-textarea>
+      </ion-item>
+    </ion-list>
+
+    <!-- Boutons d'action -->
+    <div class="action-buttons">
+      <ion-button 
+        expand="block" 
+        type="submit"
+        [disabled]="isSubmitting || clientForm.invalid"
+        class="zen-button">
+        <ion-icon name="checkmark" slot="start" class="button-add-icon"></ion-icon>
+        {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        fill="outline" 
+        (click)="goBack()"
+        [disabled]="isSubmitting">
+        <ion-icon name="close" slot="start"></ion-icon>
+        Annuler
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

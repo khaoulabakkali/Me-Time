@@ -62,6 +62,22 @@ export const routes: Routes = [
     loadComponent: () => import('./rendez-vous/rendez-vous-form.page').then(m => m.RendezVousFormPage)
   },
   {
+    path: 'clients/add',
+    loadComponent: () => import('./clients/client-form.page').then(m => m.ClientFormPage)
+  },
+  {
+    path: 'clients/edit/:id',
+    loadComponent: () => import('./clients/client-form.page').then(m => m.ClientFormPage)
+  },
+  {
+    path: 'clients/view/:id',
+    loadComponent: () => import('./clients/client-detail.page').then(m => m.ClientDetailPage)
+  },
+  {
+    path: 'clients',
+    loadComponent: () => import('./clients/clients-list.page').then(m => m.ClientsListPage)
+  },
+  {
     path: '',
     redirectTo: '/dashboard',
     pathMatch: 'full'
